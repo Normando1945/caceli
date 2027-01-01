@@ -13,7 +13,7 @@
 
   // the menu marks the section that crosses the middle of the window
   const links = $$("nav a"), parts = links.map(a => $(a.getAttribute("href"))); let asked = false; const up = $("#up"), traces = $$("[data-trace]").map(e => [e, e.closest("section, footer")]);
-  const mark = () => { asked = false; const y = innerHeight * .45, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < y) k = i; }); if (end) k = parts.length - 1;
+  const mark = () => { asked = false; { const v = $("#explorer .view").getBoundingClientRect(); document.body.classList.toggle("playing", innerWidth > 760 && $("#explorer").classList.contains("live") && v.top < innerHeight - 70 && v.bottom > innerHeight - 76); } const y = innerHeight * .45, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < y) k = i; }); if (end) k = parts.length - 1;
     links.forEach((a, i) => { a.classList.toggle("now", i === k); if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); const c = $("#cover"); document.body.classList.toggle("below", scrollY > c.offsetHeight - innerHeight * .45); up.style.setProperty("--read", (100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(1)); for (const [e, box] of traces) { const b = box.getBoundingClientRect(); e.style.setProperty("--read", Math.min(100, Math.max(0, (innerHeight * .8 - b.top) / b.height * 100)).toFixed(1) + "%"); }
     if (!calm) for (const v of wide) { const b = v.getBoundingClientRect(); if (b.bottom > -80 && b.top < innerHeight + 80) v.firstElementChild.style.transform = `translate3d(0,${(((b.top + b.height / 2) / innerHeight - .5) * -7).toFixed(2)}%,0) scale(1.16)`; } };
   const wide = $$(".view"); addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(mark); } }, { passive: true }); addEventListener("resize", mark); new ResizeObserver(mark).observe(document.body); mark();
@@ -39,7 +39,7 @@
 
   // enlarged images, with their neighbours
   const box = $("#zoom"), big = box.querySelector("img"), cap = box.querySelector("p"), all = $$("[data-zoom]"); let set = [], at = 0;
-  const show = i => { at = (i + set.length) % set.length; const b = set[at], im = b.querySelector("img"), c = b.parentElement.querySelector("figcaption, h3"); big.src = im.currentSrc || im.src; big.alt = im.alt; cap.textContent = c ? [...c.childNodes].map(n => n.textContent.trim()).filter(x => x && x !== "Read the draft").join(". ") : im.alt; };
+  const show = i => { at = (i + set.length) % set.length; const b = set[at], im = b.querySelector("img"), c = b.parentElement.querySelector("figcaption, h3"); big.src = b.dataset.full || im.currentSrc || im.src; big.alt = im.alt; cap.textContent = c ? [...c.childNodes].map(n => n.textContent.trim()).filter(x => x && x !== "Read the draft").join(". ") : im.alt; };
   all.forEach(b => b.addEventListener("click", () => { set = all.filter(x => x.dataset.zoom === b.dataset.zoom); show(set.indexOf(b)); box.classList.toggle("one", set.length < 2); box.showModal(); }));
   box.addEventListener("click", ev => { if (ev.target.closest(".prev")) show(at - 1); else if (ev.target.closest(".next")) show(at + 1); else if (ev.target !== big) box.close(); });
   box.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft") show(at - 1); if (ev.key === "ArrowRight") show(at + 1); });
