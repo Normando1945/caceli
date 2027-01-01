@@ -8,7 +8,10 @@
   // The first one is the h1 of the page. The others are in #phrases, in index.html. A reader of the screen hears only the first.
   const PHRASES = [[$("#head h1").innerHTML, $("#head > p").innerHTML], ...[...document.querySelectorAll("#phrases li")].map(l => [l.querySelector("b").innerHTML, l.querySelector("span").innerHTML])];
   const say = i => `<b>${PHRASES[i][0]}</b><span>${PHRASES[i][1]}</span>`, saying = document.createElement("div"), noise = document.createElement("canvas"), g = noise.getContext("2d");
-  let at = 0, busy = false; saying.className = "saying"; saying.setAttribute("aria-hidden", "true"); saying.innerHTML = say(0); noise.className = "noise"; noise.setAttribute("aria-hidden", "true"); head.append(saying, noise); head.classList.add("live");
+  let at = 0, busy = false; saying.className = "saying"; saying.setAttribute("aria-hidden", "true"); saying.innerHTML = say(0); noise.className = "noise"; noise.setAttribute("aria-hidden", "true"); head.append(noise); head.insertBefore(saying, head.querySelector(".begin")); head.classList.add("live");
+  // the phrases have different lengths: the box keeps the height of the longest, so that the button under it does not move
+  const level = () => { const probe = saying.cloneNode(); probe.style.cssText = "position:absolute;visibility:hidden;min-height:0;left:0;right:0"; head.append(probe); let top = 0; PHRASES.forEach((_, i) => { probe.innerHTML = say(i); top = Math.max(top, probe.offsetHeight); }); probe.remove(); saying.style.minHeight = top + "px"; };
+  level(); addEventListener("resize", level); document.fonts?.ready.then(level);
 
   // The broken channel: a front climbs through the text from below, as the waves do. Near it, the record of the earthquake moves each strip.
   const tune = i => {
