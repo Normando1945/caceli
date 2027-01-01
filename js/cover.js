@@ -2,7 +2,7 @@
    It follows the clock of the scene (window.COVER), so the pause button also stops it. Without the scene, the first phrase and a still Tremi stay. */
 (() => {
   const $ = s => document.querySelector(s), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, pick = (a, b) => a + Math.random() * (b - a);
-  const head = $("#head"), tremi = window.TREMI, record = () => COVER.stations[0].v;             // the ground at the first station, from -1 to 1
+  const head = $("#head"), tremi = window.TREMI || { ready() {}, start() {}, scare() {}, live() {}, still() {} }, record = () => COVER.stations[0].v;             // the ground at the first station, from -1 to 1
 
   // ---- phrases -------------------------------------------------------------------------------------------------------------
   // The first one is the h1 of the page. The others are in #phrases, in index.html. A reader of the screen hears only the first.
@@ -34,9 +34,10 @@
   // The earthquake repeats every 17.5 s. The phrase changes when it starts again and when it is half done. Tremi jumps when the S wave reaches the first station.
   let last = 0, ready = false;
   setInterval(() => {
-    if (!window.COVER || document.hidden || !COVER.seeing || $("#top").matches(".still, .pre")) return;
+    if (!window.COVER || document.hidden || $("#top").matches(".still, .pre")) return;
+    if (!ready) { ready = true; tremi.ready(); if (!calm) tremi.start(); }                    // also when the page opens in another section
+    if (!COVER.seeing) return;
     const now = performance.now() / 1000, t = COVER.t, run = COVER.run, past = x => last < x && t >= x && t - last < 1, half = COVER.TEND / 2;
-    if (!ready) { ready = true; tremi.ready(); if (!calm) tremi.start(); }
     if (run && !tremi.lock && (past(half) || t < last - 1) && +getComputedStyle(head).opacity > .9) tune((at + 1) % PHRASES.length);
     if (!calm) { if (run && past(COVER.stations[0].hit)) tremi.scare(now); if (run) tremi.live(now); else tremi.still(now); }
     last = t;

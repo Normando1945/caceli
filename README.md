@@ -26,13 +26,17 @@ To change a phrase, edit the title or the list `#phrases` in `index.html`: three
 
 The logo is Tremi, an old terminal with two feet. Its mouth is a seismograph: a needle writes the earthquake of one station after another. The height of each column is the largest acceleration of the simulation in that stretch of time, and the ups and downs are drawn. Its eyes follow the needle, and when the S wave arrives, Tremi jumps.
 
-After fifteen seconds at home, Tremi goes for a walk of some ten seconds. On the cover it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. In the rest of the page it walks over the seismograms, the titles and the edges of the cards and images, and it speaks where there is room. Before each walk it looks for a stretch that is free of text and buttons, so it covers neither. The pause button of the cover stops these walks.
+After fifteen seconds at home, Tremi goes for a walk of some ten seconds. On the cover it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. In the rest of the page it walks over the seismograms, the titles and the edges of the cards and images, and it speaks where there is room. Before each walk it looks for a stretch that is free of text and buttons, so it covers neither. The pause button of the cover stops these walks and switches off the key T.
 
 The key T sends it out from any part of the page, and T again calls it back. Where no stretch is free, it comes down the margin with its own cable. With reduced motion it does not walk: with T it appears, says something and goes.
 
 Press Tremi and it speaks. Its alphabet is ITA2, the Baudot code of the teleprinters, with five bits per letter: a spike is a 1 and a flat line is a 0. Press the bubble, or move the mouse over it, to read the sentence. The sentences are in the list `LINES`, at the top of `js/tremi.js`; only the letters A to Z become signs, and about 23 letters fit on a narrow phone.
 
 Tremi also keeps a secret. The clues are on the page: in what it says, and in the signs of the footer.
+
+### The numbers
+
+On the black of the page there are patches of numbers that come and go. They are results of the simulation: each patch is a piece of the ground of Quito, with one point every 240 m, and each number is the upward velocity of that point, in cm/s. Orange is ground that moves up and white is ground that moves down. In each section the patch shows the ground around its station. The patches only take empty places, and the pause button of the cover also stops them.
 
 ## The sections
 
@@ -57,6 +61,7 @@ Each section opens with the motion that the simulation gives at its station. In 
 | `js/scene.js` | The 3D scene of the cover |
 | `js/cover.js` | The phrases of the cover |
 | `js/tremi.js` | Tremi: how it is drawn, its walks and its language |
+| `js/digits.js` | The patches of numbers |
 | `js/origin.js` | The secret of Tremi, a short film: its text, its shots and their order |
 | `js/set.js` | The 3D sets of the film |
 | `js/quito.js` | Results of the simulation, relief and buildings, packed for the browser |

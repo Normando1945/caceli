@@ -101,7 +101,7 @@ window.ORIGIN = (() => {
     [1.9, 1, card(HOT, [["I WANTED", INK, 1], ["TO DIE", DARK, 1.7, .55]], [["I WANTED", INK, 1], ["TO DIE", DARK, 1.7, .55]])],
     [2.8, 1, card(INK, [["NOBODY HAD WRITTEN", DEEP, 1], ["THAT FUNCTION", HOT, 1.5, .55]], [["NOBODY", DEEP, 1], ["HAD WRITTEN", DEEP, .8, .2], ["THAT", HOT, 1, .6], ["FUNCTION", HOT, 1, .7]], 90, 0, a => { const s = fine() * 1.1, e = edge(), y = H - e - 80; if (a > 1.1) say(">>> tremi.die()", s, e, y, DEEP); if (a > 1.6) say("NotImplementedError", s, e, y + s * 1.5, HOT); })],
     [1.3, 0, a => { fill(NIGHT); stack([["1989", HOT, 1]], room(), a, 1); bloom(.9); }],
-    [5.4, 0, (a, q) => play("basement", a, q), [[.7, 2.4, "They replaced me with a computer that had colors."], [2.5, 3.9, "I went to the basement, next to the fax."], [4.35, 5.4, "Fax?"]]],
+    [7.6, 0, (a, q) => play("basement", a, q), [[.6, 3.3, "They replaced me with a computer that had colors."], [3.5, 6, "I went to the basement, next to the fax."], [6.4, 7.6, "Fax?"]]],
     [2.4, 1, card(HOT, [["THE FAX", INK, 1], ["DID NOT MAKE IT", DARK, 1.15, .6]], [["THE FAX", INK, 1], ["DID NOT", DARK, 1, .6], ["MAKE IT", DARK, 1, .7]], 60, 0, a => { const y = H - edge() - 62, x = W * clamp(a / 2.2); c.fillStyle = DARK; c.fillRect(0, y, x, 4); c.fillRect(x - 5, y - 4, 12, 12); })],
     [1.3, 1, card(INK, [["2009", HOT, 1]], [["2009", HOT, 1]], 0, 1)],
     [3.4, 0, (a, q) => play("door", a, q, .12), [[.5, 3.3, "I held a door open."]]],
