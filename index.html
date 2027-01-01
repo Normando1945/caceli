@@ -28,6 +28,7 @@
   <a href="#book">Book</a>
   <a href="#research">Research</a>
   <a href="#software">Software</a>
+  <a href="#ladruno">Ladruño</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
 </nav>
@@ -36,7 +37,7 @@
 <header id="top" class="pre">
   <div id="stage"><canvas id="gl" tabindex="0" aria-label="Block of Quito with a simulated earthquake. Drag or use the arrow keys to turn it. Click the ground, or press Enter, to place a station."></canvas><canvas id="ov"></canvas></div>
   <img class="poster" src="img/cover.jpg" alt="Block of Quito crossed by seismic waves">
-  <div class="who"><b>Carlos Celi</b><p>Structural engineer and educator<br>Pontifical Catholic University of Ecuador</p><p class="role">Structural engineer and educator, PUCE</p></div>
+  <div class="who"><span id="tremi" aria-hidden="true"><img src="img/tremi.svg" width="64" height="64" alt=""></span><div><b>Carlos Celi</b><p>Structural engineer and educator<br>Pontifical Catholic University of Ecuador</p></div><p class="role">Structural engineer and educator, PUCE</p></div>
   <div class="corner"><p class="clock">Quito <b id="clock"></b></p>
 <ul class="social">
   <li><a href="https://github.com/Normando1945" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a></li>
@@ -46,7 +47,15 @@
   <li><a href="https://www.youtube.com/@CCeli1945" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
 </ul>
   </div>
-  <div class="head"><h1>Earthquakes,<br>from the fault<br>to the classroom</h1><p>A 3D solver for seismic waves, and the lessons, book and courses that explain what it computes.</p></div>
+  <div class="head" id="head"><h1>Earthquakes,<br>from the fault<br>to the classroom</h1><p>A 3D solver for seismic waves, and the lessons, book and courses that explain what it computes.</p>
+    <!-- the phrases that take turns with the title: three short lines and one sentence each -->
+    <ul id="phrases" hidden>
+      <li><b>Every building<br>has its own<br>rhythm</b><span>Structural dynamics, taught with notes, examples and Python code.</span></li>
+      <li><b>A neural network<br>that learned<br>to shake</b><span>It emulates the seismic waves in a vertical section under Quito.</span></li>
+      <li><b>What if it<br>happened<br>under Quito?</b><span>A simulated Mw 5.0 on the EC-34 fault. Not a forecast.</span></li>
+      <li><b>Waves never<br>read the<br>building code</b><span>Research on buildings, design codes and seismic risk, from Quito to South America.</span></li>
+    </ul>
+  </div>
   <div id="acts"><h2>The same earthquake, from inside</h2><ol>
     <li><button type="button" data-t="0.05"><b>The fault slips</b><span>The rupture starts 3.3 km below the ground, on the EC-34 fault. Its two sides slide up to 86 cm.</span></button></li>
     <li><button type="button" data-t="0.9"><b>The waves climb</b><span>Orange is ground that moves up, and white is ground that moves down. The S wave travels at 3.1 km/s in the deepest layer and at 1.6 km/s in the shallowest.</span></button></li>
@@ -143,7 +152,7 @@
       <p class="acts rv"><a class="btn hot" href="https://normando1945.github.io/Cap1_draft_DE_Carlos_Celi.html" target="_blank" rel="noopener">Read the draft of chapter 1</a></p>
       <p class="fine rv">The drafts are under development and may change before the final publication. Chapter 1 is written with José Poveda.</p>
       <ol class="chapters rv">
-        <li class="chapter"><button type="button" data-zoom="book" aria-label="Enlarge the cover of chapter 1"><img src="img/chapter1.webp" width="691" height="921" alt="Cover of chapter 1" loading="lazy" decoding="async"></button><h3><span>Chapter 1</span>Brief Overview of Undergraduate Structural Dynamics for Engineers</h3><i>Draft available</i></li>
+        <li class="chapter"><button type="button" data-zoom="book" aria-label="Enlarge the cover of chapter 1"><img src="img/chapter1.webp" width="691" height="921" alt="Cover of chapter 1" loading="lazy" decoding="async"></button><h3><span>Chapter 1</span>Brief Overview of Undergraduate Structural Dynamics for Engineers</h3><i class="stamp">Draft</i></li>
         <li class="chapter"><button type="button" data-zoom="book" aria-label="Enlarge the cover of chapter 2"><img src="img/chapter2.webp" width="691" height="921" alt="Cover of chapter 2" loading="lazy" decoding="async"></button><h3><span>Chapter 2</span>Brief Overview of Multi-degree of Freedom Dynamics and Tuned Mass Dampers</h3><i>In preparation</i></li>
         <li class="chapter"><button type="button" data-zoom="book" aria-label="Enlarge the cover of chapter 3"><img src="img/chapter3.webp" width="691" height="921" alt="Cover of chapter 3" loading="lazy" decoding="async"></button><h3><span>Chapter 3</span>Seismic-Resistant Design and Its Automation</h3><i>In preparation</i></li>
         <li class="chapter"><button type="button" data-zoom="book" aria-label="Enlarge the cover of chapter 4"><img src="img/chapter4.webp" width="691" height="921" alt="Cover of chapter 4" loading="lazy" decoding="async"></button><h3><span>Chapter 4</span>AI in Structural Engineering: Bridging Discrete Mathematics and Deep Learning Applications</h3><i>In preparation</i></li>
@@ -241,6 +250,27 @@
   </div>
 </section>
 
+<section id="ladruno">
+  <div class="wrap title"><h2 class="rv"><img src="img/ladruno.png" width="440" height="124" alt="Ladruño"></h2><p class="rv">I do research with Ladruño, a research group in computational engineering.</p></div>
+  <div class="wrap trace" data-trace><div><svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 5 40 10 40 15 40 20 40 25 40 29 40 34 40 39 40 44 40 49 40 54 40 59 40 64 40 69 40 74 40 78 40 83 40 88 40 93 40 98 40 103 40 108 40 113 40 118 40 123 40 127 40 132 40 137 40 142 40 147 40 152 40 157 40 162 40 167 40 172 39.8 176 39.5 181 39.4 186 39.5 191 39.6 196 39.5 201 39.3 206 39.3 211 39.3 216 38.9 221 37.9 225 36.9 230 37.6 235 38.9 240 39.6 245 37.8 250 33.8 255 30.9 260 29.8 265 30.5 270 29 275 23.6 279 18.6 284 17.4 289 20.8 294 23 299 22.6 304 20 309 17.2 314 20.5 319 23 324 27 328 25.6 333 21.4 338 16.1 343 14.8 348 23.1 353 36.9 358 44.9 363 44.5 368 33.1 373 24.9 377 25 382 32.1 387 42.4 392 49.9 397 55.5 402 62.8 407 70.1 412 76 417 67 422 52.6 426 45.6 431 45.8 436 51.6 441 46.9 446 51.6 451 52.2 456 53.4 461 45.7 466 40.2 471 40.9 475 44.3 480 45.7 485 41.7 490 45 495 44.8 500 48.4 505 40.9 510 37.9 515 35.7 520 40.4 525 42.9 529 45.2 534 43.2 539 43.4 544 40.9 549 43.5 554 45.3 559 46 564 41.1 569 34.6 574 34.2 578 37.6 583 43.6 588 43 593 35.6 598 29.9 603 26.3 608 32.2 613 34.1 618 39.2 623 36.4 627 35.3 632 29.8 637 30.8 642 36 647 38.5 652 40 657 36.1 662 36 667 35.5 672 41.2 676 47.2 681 51.3 686 46.5 691 43.5 696 37.1 701 38.8 706 39.9 711 46.3 716 47.5 721 44.5 725 41.1 730 41.1 735 42.7 740 41.6 745 38.2 750 37 755 34.8 760 35.8 765 36.2 770 38.9 775 39.2 779 38.5 784 36.7 789 36.9 794 37.9 799 39.9 804 38.4 809 40.3 814 38.9 819 40.9 824 39.4 828 40.2 833 41 838 41.6 843 42.7 848 42.5 853 41.5 858 40.3 863 40.3 868 40.8 873 41.6 877 41.7 882 41.4 887 40.7 892 39.1 897 39.5 902 39.9 907 41.1 912 41.5 917 40.8 922 39.5 926 38.4 931 39.4 936 39.6 941 40.6 946 39.2 951 39.5 956 38.5 961 39.2 966 39 971 40.3 975 40 980 40.3 985 39.1 990 39.3 995 38.7 1000 39.4"/></svg><svg class="past" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 5 40 10 40 15 40 20 40 25 40 29 40 34 40 39 40 44 40 49 40 54 40 59 40 64 40 69 40 74 40 78 40 83 40 88 40 93 40 98 40 103 40 108 40 113 40 118 40 123 40 127 40 132 40 137 40 142 40 147 40 152 40 157 40 162 40 167 40 172 39.8 176 39.5 181 39.4 186 39.5 191 39.6 196 39.5 201 39.3 206 39.3 211 39.3 216 38.9 221 37.9 225 36.9 230 37.6 235 38.9 240 39.6 245 37.8 250 33.8 255 30.9 260 29.8 265 30.5 270 29 275 23.6 279 18.6 284 17.4 289 20.8 294 23 299 22.6 304 20 309 17.2 314 20.5 319 23 324 27 328 25.6 333 21.4 338 16.1 343 14.8 348 23.1 353 36.9 358 44.9 363 44.5 368 33.1 373 24.9 377 25 382 32.1 387 42.4 392 49.9 397 55.5 402 62.8 407 70.1 412 76 417 67 422 52.6 426 45.6 431 45.8 436 51.6 441 46.9 446 51.6 451 52.2 456 53.4 461 45.7 466 40.2 471 40.9 475 44.3 480 45.7 485 41.7 490 45 495 44.8 500 48.4 505 40.9 510 37.9 515 35.7 520 40.4 525 42.9 529 45.2 534 43.2 539 43.4 544 40.9 549 43.5 554 45.3 559 46 564 41.1 569 34.6 574 34.2 578 37.6 583 43.6 588 43 593 35.6 598 29.9 603 26.3 608 32.2 613 34.1 618 39.2 623 36.4 627 35.3 632 29.8 637 30.8 642 36 647 38.5 652 40 657 36.1 662 36 667 35.5 672 41.2 676 47.2 681 51.3 686 46.5 691 43.5 696 37.1 701 38.8 706 39.9 711 46.3 716 47.5 721 44.5 725 41.1 730 41.1 735 42.7 740 41.6 745 38.2 750 37 755 34.8 760 35.8 765 36.2 770 38.9 775 39.2 779 38.5 784 36.7 789 36.9 794 37.9 799 39.9 804 38.4 809 40.3 814 38.9 819 40.9 824 39.4 828 40.2 833 41 838 41.6 843 42.7 848 42.5 853 41.5 858 40.3 863 40.3 868 40.8 873 41.6 877 41.7 882 41.4 887 40.7 892 39.1 897 39.5 902 39.9 907 41.1 912 41.5 917 40.8 922 39.5 926 38.4 931 39.4 936 39.6 941 40.6 946 39.2 951 39.5 956 38.5 961 39.2 966 39 971 40.3 975 40 980 40.3 985 39.1 990 39.3 995 38.7 1000 39.4"/></svg></div><p><span>Ladruño station, 0.1618° S, 78.4823° W</span><span>Simulated vertical ground velocity, peak 11 cm/s</span></p></div>
+  <div class="wrap mates">
+    <div class="rv"><p class="lead">Together we follow an earthquake from the rupture of a fault to the response of a building.</p><p class="acts"><a class="btn" href="https://ladruno.com/" target="_blank" rel="noopener">Visit ladruno.com</a></p></div>
+    <article class="mate rv"><img src="img/portrait_abell.jpg" width="320" height="320" alt="Portrait of José Abell" loading="lazy" decoding="async"><h3>José Abell</h3><small>PhD</small><p>Numerical modeling in engineering, earthquakes, high-performance computing and open-source software.</p><p class="acts"><a class="go" href="https://joseabell.com/" target="_blank" rel="noopener">Website</a><a class="go" href="https://github.com/jaabell" target="_blank" rel="noopener">GitHub</a></p></article>
+    <article class="mate rv"><img src="img/portrait_palacios.jpg" width="320" height="320" alt="Portrait of Patricio Palacios" loading="lazy" decoding="async"><h3>Patricio Palacios</h3><small>PhD (c)</small><p>How much the same building shakes when the rupture changes. Author of the 3D explorer of the San Ramón fault.</p><p class="acts"><a class="go" href="https://pxpalacios.ladruno.com/" target="_blank" rel="noopener">Website</a><a class="go" href="https://github.com/ppalacios92" target="_blank" rel="noopener">GitHub</a><a class="go" href="https://joseabell.com/apps/srf/explorer/index.html" target="_blank" rel="noopener">Explorer</a></p></article>
+    <article class="mate rv"><img src="img/portrait_mora_bowen.jpg" width="320" height="320" alt="Portrait of Nicolás Mora Bowen" loading="lazy" decoding="async"><h3>Nicolás Mora Bowen</h3><small>PhD (c)</small><p>From the rupture of a fault to the response of a structure. First author of two of the works below.</p><p class="acts"><a class="go" href="https://nmorabowen.ladruno.com/" target="_blank" rel="noopener">Website</a><a class="go" href="https://github.com/nmorabowen" target="_blank" rel="noopener">GitHub</a></p></article>
+  </div>
+  <div class="wrap works"><h3 class="rv">Five works signed by the four of us</h3>
+    <ol class="rows">
+<li class="rv"><b>Accepted, ACHISINA 2027</b><span>A Source Receiver Query Neural Surrogate for Two Component Seismogram Emulation in Heterogeneous 2D Elastic Media</span></li>
+<li class="rv"><b>Accepted, ACHISINA 2027</b><span>Source Modeling and Nonlinear Basin Response of the 28 July 2026 Mw 6.8 Kumamoto (Uto), Japan, Earthquake</span></li>
+<li class="rv"><b>Accepted, ACHISINA 2027</b><span>A Bayesian Modeling Tensor for Epistemic Uncertainty in the Elastic Stiffness and Ultimate Surface of a Thermodynamic Inertial Macroelement (TIM)</span></li>
+<li class="rv"><b>Accepted, COMPDYN 2027</b><span>Free-Field-Referenced Mass-Proportional Damping for Soil–Structure Models Solved in Absolute Coordinates</span></li>
+<li class="rv"><b>Under review</b><span>A Receiver-Query Neural Surrogate for Surface Seismogram Emulation from Heterogeneous 2D Velocity Models</span></li>
+    </ol>
+    <p class="acts"><a class="go" href="#papers">See them with the other papers</a></p>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap title"><h2 class="rv">About</h2><p class="rv">Structural engineering, teaching and software for earthquakes.</p></div>
   <div class="wrap trace" data-trace><div><svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 5 40 10 40 15 40 20 40 25 40 29 40 34 40 39 40 44 40 49 40 54 40 59 40 64 40 69 40 74 40 78 40 83 40 88 40 93 40 98 40 103 40 108 40 113 40 118 40 123 40 127 40 132 40 137 40 142 40 147 40 152 40 157 40 162 40 167 40 172 40 176 40 181 40 186 40 191 40 196 40 201 40 206 40 211 40.1 216 40.2 221 40.4 225 40.4 230 40.2 235 40.1 240 40.3 245 40.5 250 40.7 255 40.8 260 40.6 265 40.5 270 40.6 275 40.8 279 40.8 284 40.6 289 41.1 294 41.7 299 43.5 304 45.2 309 46.4 314 46.4 319 46.2 324 46.2 328 48 333 50.7 338 51.6 343 49.4 348 45.9 353 43.6 358 42 363 42.5 368 43.2 373 44.9 377 45.3 382 42.6 387 39.8 392 35.5 397 33.7 402 32.5 407 31 412 24.2 417 11.2 422 4 426 12.8 431 29.4 436 41.1 441 38.1 446 28.9 451 20.1 456 17.2 461 19.2 466 25 471 31.6 475 37 480 39.3 485 42.7 490 44.3 495 48.2 500 49.8 505 50.1 510 48.8 515 50.8 520 52.2 525 52.2 529 52.2 534 54.6 539 58.9 544 61.3 549 63.2 554 61.8 559 58.1 564 52.8 569 49.8 574 47.2 578 45.5 583 43.2 588 43.5 593 41.5 598 39.7 603 34.7 608 32.2 613 30.4 618 30.2 623 29.5 627 30.2 632 30.6 637 30.7 642 30.7 647 33.5 652 35.7 657 36.7 662 34.4 667 35.3 672 36.3 676 38.4 681 40.3 686 42.4 691 44 696 42.7 701 41.9 706 41.1 711 42.3 716 43.3 721 43.1 725 40.7 730 39.6 735 39.4 740 42.5 745 43.7 750 43.6 755 40.4 760 38 765 36.8 770 37 775 37.4 779 38.3 784 40.4 789 40.5 794 39.8 799 37.6 804 38.4 809 38.4 814 39.4 819 38.7 824 37.9 828 37.4 833 36.8 838 38.3 843 40 848 41.3 853 41.8 858 41 863 40.7 868 40.3 873 40.6 877 41.3 882 41.4 887 42.4 892 42.8 897 42.6 902 42.1 907 41.6 912 41.1 917 39.9 922 38.8 926 39 931 39.8 936 40.3 941 40.1 946 39.7 951 40.2 956 40.3 961 39.6 966 38.2 971 37.9 975 38.3 980 39.1 985 39.4 990 39.8 995 40.3 1000 40"/></svg><svg class="past" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 5 40 10 40 15 40 20 40 25 40 29 40 34 40 39 40 44 40 49 40 54 40 59 40 64 40 69 40 74 40 78 40 83 40 88 40 93 40 98 40 103 40 108 40 113 40 118 40 123 40 127 40 132 40 137 40 142 40 147 40 152 40 157 40 162 40 167 40 172 40 176 40 181 40 186 40 191 40 196 40 201 40 206 40 211 40.1 216 40.2 221 40.4 225 40.4 230 40.2 235 40.1 240 40.3 245 40.5 250 40.7 255 40.8 260 40.6 265 40.5 270 40.6 275 40.8 279 40.8 284 40.6 289 41.1 294 41.7 299 43.5 304 45.2 309 46.4 314 46.4 319 46.2 324 46.2 328 48 333 50.7 338 51.6 343 49.4 348 45.9 353 43.6 358 42 363 42.5 368 43.2 373 44.9 377 45.3 382 42.6 387 39.8 392 35.5 397 33.7 402 32.5 407 31 412 24.2 417 11.2 422 4 426 12.8 431 29.4 436 41.1 441 38.1 446 28.9 451 20.1 456 17.2 461 19.2 466 25 471 31.6 475 37 480 39.3 485 42.7 490 44.3 495 48.2 500 49.8 505 50.1 510 48.8 515 50.8 520 52.2 525 52.2 529 52.2 534 54.6 539 58.9 544 61.3 549 63.2 554 61.8 559 58.1 564 52.8 569 49.8 574 47.2 578 45.5 583 43.2 588 43.5 593 41.5 598 39.7 603 34.7 608 32.2 613 30.4 618 30.2 623 29.5 627 30.2 632 30.6 637 30.7 642 30.7 647 33.5 652 35.7 657 36.7 662 34.4 667 35.3 672 36.3 676 38.4 681 40.3 686 42.4 691 44 696 42.7 701 41.9 706 41.1 711 42.3 716 43.3 721 43.1 725 40.7 730 39.6 735 39.4 740 42.5 745 43.7 750 43.6 755 40.4 760 38 765 36.8 770 37 775 37.4 779 38.3 784 40.4 789 40.5 794 39.8 799 37.6 804 38.4 809 38.4 814 39.4 819 38.7 824 37.9 828 37.4 833 36.8 838 38.3 843 40 848 41.3 853 41.8 858 41 863 40.7 868 40.3 873 40.6 877 41.3 882 41.4 887 42.4 892 42.8 897 42.6 902 42.1 907 41.6 912 41.1 917 39.9 922 38.8 926 39 931 39.8 936 40.3 941 40.1 946 39.7 951 40.2 956 40.3 961 39.6 966 38.2 971 37.9 975 38.3 980 39.1 985 39.4 990 39.8 995 40.3 1000 40"/></svg></div><p><span>About station, 0.1582° S, 78.4459° W</span><span>Simulated vertical ground velocity, peak 11 cm/s</span></p></div>
@@ -277,7 +307,7 @@
 </ul>
   </div>
   <div class="wrap foot">
-    <p><b>CACELI Education</b><br>Strengthening the foundations of civil engineering education<br>Whymper E7-197 and Diego de Almagro<br>Quito, Ecuador</p>
+    <p><b>CACELI Education</b><br>Strengthening the foundations of civil engineering education<br>Quito, Ecuador</p>
     <p class="fine">The cover shows a possible earthquake, not a forecast. Relief: contains modified Copernicus DEM data. Buildings: © OpenStreetMap contributors, Overture Maps, Microsoft and Google Open Buildings. Earth: NASA.</p>
     <p class="end">© 2026 CACELI Education</p>
   </div>
@@ -290,5 +320,6 @@
 <script src="vendor/three.min.js" defer></script>
 <script src="js/quito.js" defer></script>
 <script src="js/scene.js" defer></script>
+<script src="js/cover.js" defer></script>
 </body>
 </html>
