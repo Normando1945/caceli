@@ -223,8 +223,9 @@
     if (run && age > 3.3) { if (hold > 0) { hold -= dt; if (hold <= 0) t = 0; } else { t += dt * SPEED; if (t >= TEND) { t = TEND; hold = 1.1; } } }
     U.uOn.value = hold > 0 ? 0 : 1 - step(TEND - .7, TEND, t); const x = clamp(t / Q.fdt, 0, Q.T - 1.001); U.uF.value = (x + .5) / Q.T; U.uG.value = sample(Q.gain, t); U.uT.value = t; U.uNow.value = now; U.uPick.value.z = ready;
     place3(now, dt); tower(t); acts.forEach((a, i) => a.b.classList.toggle("now", t >= a.t && (i === acts.length - 1 || t < acts[i + 1].t))); rn.render(sc, cam); overlay(now, dt, ready); const pc = t / TEND * 100; if (document.activeElement !== bar || run) bar.value = pc * 10; bar.style.setProperty("--p", pc + "%"); document.body.classList.toggle("near", V.r < .82); $("#now").textContent = t.toFixed(2) + " s";
-    if (place.open) { plot("#rec", [place.v], t); plot("#roof", [place.u.e, place.u.n], t); } turn = seeing ? requestAnimationFrame(frame) : 0;
+    if (place.open) { plot("#rec", [place.v], t); plot("#roof", [place.u.e, place.u.n], t); } turn = seeing && !asleep ? requestAnimationFrame(frame) : 0;
   };
-  let seeing = true, turn = requestAnimationFrame(frame);
-  new IntersectionObserver(([en]) => { seeing = en.isIntersecting; if (seeing && !turn) { last = tf = performance.now() / 1000; nf = slow = 0; turn = requestAnimationFrame(frame); } COVER.seeing = seeing; }).observe(hero);
+  let seeing = true, asleep = false, turn = requestAnimationFrame(frame); const rouse = () => { if (seeing && !asleep && !turn) { last = tf = performance.now() / 1000; nf = slow = 0; turn = requestAnimationFrame(frame); } };
+  COVER.sleep = b => { asleep = b; rouse(); };                                                   // the film of Tremi covers the page: the block rests meanwhile
+  new IntersectionObserver(([en]) => { seeing = en.isIntersecting; rouse(); COVER.seeing = seeing; }).observe(hero);
 })().catch(e => { console.warn("The scene of Quito did not start:", e.message); document.querySelector("#top").classList.remove("pre"); document.querySelector("#top").classList.add("still"); });
