@@ -3,7 +3,7 @@
    It is silent until someone asks for it. It also stops with the pause button, with the page out of view and with the explorer open. */
 window.MUSIC = (() => {
   "use strict";
-  const $ = s => document.querySelector(s), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, LOW = .185, FILM = .26;      // how loud: under the reading, and in the film of Tremi
+  const $ = s => document.querySelector(s), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, LOW = .058, FILM = .085;      // how loud: under the reading, and in the film of Tremi
   const TURN = 192 / 11, DT = .0440891, SLOW = .55;                                                                                      // one turn of the cover, the step of its records and its slow motion
 
   // ---- the scores. "step:note/length", and "dyn" is the strength of each voice at the start of every phrase, which moves in a straight line to the next ----
@@ -93,10 +93,10 @@ window.MUSIC = (() => {
   const lead = ground => Math.max(0, ground.reduce((b, x, i) => Math.abs(x) > Math.abs(ground[b]) ? i : b, 0) * DT / SLOW - TURN / 4);
 
   // ---- who plays: one player that goes from a tune to the next without a gap -----------------------------------------------------------------------------------
-  let ac = null, kit, ears, vol, song = null, want = false, held = false, film = false, kept = null, before = false, seen = null, mark = 0, due = 0, rest = 0, sound = false;
+  let ac = null, kit, ears, desk, vol, song = null, want = false, held = false, film = false, kept = null, before = false, seen = null, mark = 0, due = 0, rest = 0, sound = false;
   const page = () => window.COVER || { run: true, t: 0, TEND: 9, set() {}, stations: [{ v: new Float32Array(205) }] }, ground = () => page().stations[0].v;      // without the 3D scene it also plays
   const start = (i, from) => { // from: in steps of that tune
-    const gate = ac.createGain(), now = ac.currentTime; gate.gain.setValueAtTime(0, now); gate.gain.linearRampToValueAtTime(1, now + .3); gate.connect(vol); let n = i, r = rig(ac, kit, LIST[n], ground(), gate), step = Math.floor(from) % LIST[n].steps, next = now + .1; const marks = [[next - step * LIST[n].step, n]];
+    const gate = ac.createGain(), now = ac.currentTime; gate.gain.setValueAtTime(0, now); gate.gain.linearRampToValueAtTime(1, now + .3); gate.connect(desk); let n = i, r = rig(ac, kit, LIST[n], ground(), gate), step = Math.floor(from) % LIST[n].steps, next = now + .1; const marks = [[next - step * LIST[n].step, n]];
     if (step % LIST[n].phrase) r.quake(next, step % LIST[n].phrase * LIST[n].step + lead(ground()));
     const turn = () => { while (next < ac.currentTime + .9) { if (step === LIST[n].steps) { const old = r; setTimeout(() => old.stop(), 9000); n = (n + 1) % LIST.length; step = 0; r = rig(ac, kit, LIST[n], ground(), gate); marks.push([next, n]); } r.play(step, next); next += LIST[n].step; step++; } }; turn(); const id = setInterval(turn, 90);
     return { get now() { while (marks.length > 1 && marks[1][0] <= ac.currentTime) marks.shift(); return { i: marks[0][1], s: Math.max(0, ac.currentTime - marks[0][0]) }; }, stop() { clearInterval(id); const t = ac.currentTime; gate.gain.cancelScheduledValues(t); gate.gain.setValueAtTime(gate.gain.value, t); gate.gain.linearRampToValueAtTime(0, t + .5); setTimeout(() => { r.stop(); gate.disconnect(); }, 700); } };
@@ -109,7 +109,7 @@ window.MUSIC = (() => {
   const settle = () => { // sound or silence, always with a short fade. In silence the clock of the audio stops, so the tune goes on from the same note
     const on = may(); if (on !== sound) { sound = on; clearTimeout(rest); if (on) { ac.resume(); due = performance.now() + 500; vol.gain.cancelScheduledValues(0); vol.gain.setTargetAtTime(film ? FILM : LOW, ac.currentTime, .25); } else if (ac) { vol.gain.cancelScheduledValues(0); vol.gain.setTargetAtTime(0, ac.currentTime, .07); rest = setTimeout(() => ac.suspend(), 260); } } show();
   };
-  const begin = () => { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }); kit = parts(ac); vol = ac.createGain(); vol.gain.value = 0; ears = ac.createAnalyser(); ears.fftSize = 2048; ears.smoothingTimeConstant = .7; vol.connect(ac.destination); vol.connect(ears); } ac.resume(); };
+  const begin = () => { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }); kit = parts(ac); desk = ac.createGain(); vol = ac.createGain(); vol.gain.value = 0; ears = ac.createAnalyser(); ears.fftSize = 2048; ears.smoothingTimeConstant = .7; desk.connect(vol).connect(ac.destination); desk.connect(ears); } ac.resume(); };
   const press = () => { if (live()) return; if (want && !held) want = false; else { begin(); want = true; held = false; if (!song) { if (film) cue(); else song = start(0, 0); } } settle(); };
 
   // in the film of Tremi, the second tune: its drums come in with the S wave
@@ -117,14 +117,19 @@ window.MUSIC = (() => {
   const reel = on => { if (on === film) return; if (on) { film = true; before = held; held = false; if (song) { kept = song.now; song.stop(); song = null; if (want) cue(); } } else { film = false; held = before; if (song) { song.stop(); song = null; } if (ac && want) { const k = kept || { i: 0, s: 0 }; song = start(k.i, Math.floor(k.s / TURN) * LIST[k.i].phrase); } kept = null; } if (sound) vol.gain.setTargetAtTime(film ? FILM : LOW, ac.currentTime, .3); settle(); };
 
   // ---- what is playing, in the top right corner -------------------------------------------------------------------------------------------------------------------
-  const box = $("#tune"), button = box.querySelector("button"), name = box.querySelector("b"), what = box.querySelector("small"), bars = [...box.querySelectorAll("rect")], ring = box.querySelector(".done"), sets = new Set(); let text = "", typed = 0, closing = 0, heard = null;
+  const box = $("#tune"), button = box.querySelector("button"), name = box.querySelector("b"), what = box.querySelector("small"), bars = [...box.querySelectorAll("rect")], ring = box.querySelector(".done"), sets = new Set(); let text = "", typed = 0, closing = 0, heard = null, letters = [], past = [], flip = 1, usual = 0;
   const show = () => {
     const on = sound && song, shut = live(), title = on ? LIST[song.now.i].name : ""; box.classList.toggle("on", !!on); button.setAttribute("aria-pressed", !!on); button.disabled = shut; button.title = shut ? "The explorer has its own music" : on ? "Stop the music" : "Play the music"; for (const b of sets) b.textContent = on ? "Mute" : "Play music";
-    what.textContent = on ? "Now playing" : "Music"; if (title !== text) { text = title; typed = calm ? text.length : 0; name.textContent = calm ? text : ""; box.querySelector(".aloud").textContent = text && "Now playing: " + text; box.classList.toggle("fresh", !!text); clearTimeout(closing); closing = setTimeout(() => box.classList.remove("fresh"), 7000); }
+    what.textContent = on ? "Now playing" : "Music"; if (title !== text) { text = title; typed = calm ? text.length : 0; past = []; letters = calm ? [] : [...text].map(c => { const e = document.createElement("i"); e.textContent = c === " " ? "\u00a0" : c; return e; }); name.replaceChildren(...(calm ? [text] : letters)); box.querySelector(".aloud").textContent = text && "Now playing: " + text; box.classList.toggle("fresh", !!text); clearTimeout(closing); closing = setTimeout(() => box.classList.remove("fresh"), 7000); }
+  };
+  // The name is a record too: each note, against the usual loudness, enters by its first letter and travels to the last one, up and down by turns. A new name comes in through a broken channel
+  const noise = "#/=+-XZKWMEH", wavy = new Float32Array(2048), write = () => {
+    ears.getFloatTimeDomainData(wavy); let m = 0; for (const x of wavy) m += x * x; m = Math.sqrt(m / wavy.length); usual += (m - usual) * (usual ? .05 : 1); past.unshift((flip = -flip) * Math.min(1, Math.max(0, m / (usual || 1) - .86) * 1.9)); past.length = Math.min(past.length, letters.length); if (typed < text.length + 5) typed += 1.5;
+    letters.forEach((e, i) => { const y = Math.round(3 * (past[i] || 0)), raw = text[i] === " " ? "\u00a0" : text[i], torn = i > typed - 5 && i <= typed; e.textContent = i > typed ? "\u00a0" : torn ? noise[Math.random() * noise.length | 0] : raw; e.style.transform = torn ? `translate(${Math.round(Math.random() * 6 - 3)}px,${Math.round(Math.random() * 4 - 2)}px)` : y ? `translateY(${y}px)` : ""; e.className = torn || Math.abs(y) > 2 ? "hit" : ""; });
   };
   const beat = () => { // twelve times a second: the letters of the name, the bars and the ring
-    if (!sound || !song || document.hidden) { if (heard) { heard = null; bars.forEach(b => b.setAttribute("transform", "scale(1 .17)")); } return; } const { i, s } = song.now; if (LIST[i].name !== text) show(); if (typed < text.length) name.textContent = text.slice(0, ++typed); ring.style.strokeDasharray = (100 * s / long(i)).toFixed(1) + " 200"; if (calm || film) return;
-    heard ||= new Uint8Array(ears.frequencyBinCount); ears.getByteFrequencyData(heard); const hzs = ac.sampleRate / ears.fftSize; [60, 130, 270, 520, 1000, 2000].forEach((f, k, all) => { if (!bars[k]) return; const a = Math.max(1, Math.round(f / hzs)), z = Math.max(a + 1, Math.round(all[k + 1] / hzs)); let m = 0; for (let j = a; j < z; j++) m = Math.max(m, heard[j]); bars[k].setAttribute("transform", `scale(1 ${(Math.max(1, Math.round(6 * Math.min(1, Math.max(0, (m - 70) / 130)))) / 6).toFixed(2)})`); });
+    if (!sound || !song || document.hidden) { if (heard) { heard = null; bars.forEach(b => b.setAttribute("transform", "scale(1 .17)")); } return; } const { i, s } = song.now; if (LIST[i].name !== text) show(); ring.style.strokeDasharray = (100 * s / long(i)).toFixed(1) + " 200"; if (calm || film) return; write();
+    heard ||= new Uint8Array(ears.frequencyBinCount); ears.getByteFrequencyData(heard); const hzs = ac.sampleRate / ears.fftSize; [60, 130, 270, 520, 1000, 2000].forEach((f, k, all) => { if (!bars[k]) return; const a = Math.max(1, Math.round(f / hzs)), z = Math.max(a + 1, Math.round(all[k + 1] / hzs)); let m = 0; for (let j = a; j < z; j++) m = Math.max(m, heard[j]); bars[k].setAttribute("transform", `scale(1 ${(Math.max(1, Math.round(6 * Math.min(1, Math.max(0, (m - 110) / 120)))) / 6).toFixed(2)})`); });
   };
   button.addEventListener("click", press); document.addEventListener("visibilitychange", settle); new MutationObserver(settle).observe($("#explorer"), { attributes: true, attributeFilter: ["class"] });
   setInterval(() => { // the pause button of the page also stops the music, and a press of its own button brings it back
