@@ -34,6 +34,10 @@ Press Tremi and it speaks. Its alphabet is ITA2, the Baudot code of the teleprin
 
 Tremi also keeps a secret. The clues are on the page: in what it says, and in the signs of the footer.
 
+### The numbers
+
+On the black of the page there are patches of numbers that come and go. They are results of the simulation: each patch is a piece of the ground of Quito, with one point every 240 m, and each number is the upward velocity of that point, in cm/s. Orange is ground that moves up and white is ground that moves down. In each section the patch shows the ground around its station. The patches only take empty places, and the pause button of the cover also stops them.
+
 ## The sections
 
 | Section | Content |
@@ -57,6 +61,7 @@ Each section opens with the motion that the simulation gives at its station. In 
 | `js/scene.js` | The 3D scene of the cover |
 | `js/cover.js` | The phrases of the cover |
 | `js/tremi.js` | Tremi: how it is drawn, its walks and its language |
+| `js/digits.js` | The patches of numbers |
 | `js/origin.js` | The secret of Tremi, a short film: its text, its shots and their order |
 | `js/set.js` | The 3D sets of the film |
 | `js/quito.js` | Results of the simulation, relief and buildings, packed for the browser |
