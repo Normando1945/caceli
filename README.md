@@ -26,9 +26,11 @@ To change a phrase, edit the title or the list `#phrases` in `index.html`: three
 
 The logo is Tremi, an old terminal with two feet. Its mouth is a seismograph: a needle writes the earthquake of one station after another. The height of each column is the largest acceleration of the simulation in that stretch of time, and the ups and downs are drawn. Its eyes follow the needle, and when the S wave arrives, Tremi jumps.
 
-On a wide window, about once every minute and a half, Tremi goes for a walk of some ten seconds: it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. It walks between the block and the labels, and the labels move away, so it covers no text and no button. It walks only while the cover is in view and in motion. Scrolling, turning the block or opening a station sends it home, and so does a press on the empty place of the logo. With reduced motion, and on phones, it stays home.
+On a wide window, about once every minute and a half, Tremi goes for a walk of some ten seconds: it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. It walks between the block and the labels, and the labels move away, so it covers no text and no button. It walks only while the cover is in view and in motion. Scrolling, turning the block or opening a station sends it home, and so does a press on the empty place of the logo. With reduced motion, and on phones, it stays home. The key T sends it out whenever you want, and T again calls it back.
 
 Press Tremi and it speaks. Its alphabet is ITA2, the Baudot code of the teleprinters, with five bits per letter: a spike is a 1 and a flat line is a 0. Press the bubble, or move the mouse over it, to read the sentence. The sentences are in the list `LINES`, at the top of `js/tremi.js`; only the letters A to Z become signs, and about 23 letters fit on a narrow phone.
+
+Tremi also keeps a secret. The clues are on the page: in what it says, and in the signs of the footer.
 
 ## The sections
 
@@ -53,6 +55,7 @@ Each section opens with the motion that the simulation gives at its station. In 
 | `js/scene.js` | The 3D scene of the cover |
 | `js/cover.js` | The phrases of the cover |
 | `js/tremi.js` | Tremi: how it is drawn, its walks and its language |
+| `js/origin.js` | The secret of Tremi: its text and its scenes |
 | `js/quito.js` | Results of the simulation, relief and buildings, packed for the browser |
 | `img/`, `fonts/`, `vendor/` | Images, the typeface and three.js |
 
