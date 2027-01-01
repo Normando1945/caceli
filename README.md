@@ -15,7 +15,7 @@ The block is a piece of Quito of 7.0 × 3.7 × 4.0 km, with a magnitude 5.0 eart
 - Drag to turn the block. Use the buttons, or Ctrl and the wheel, to zoom.
 - Click the ground to place a station: it shows the motion at that point and how a building would respond there.
 - Each labelled station leads to a section of the page.
-- Scrolling turns the block until its south face is seen in section, with the fault and the waves, and three steps that tell the same earthquake.
+- Scrolling turns the block until its inside is seen, with the fault and the waves, and three steps that tell the same earthquake.
 
 ## The sections
 

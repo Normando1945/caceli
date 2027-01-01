@@ -13,10 +13,14 @@
 
   // the menu marks the section that crosses the middle of the window
   const links = $$("nav a"), parts = links.map(a => $(a.getAttribute("href"))); let asked = false; const up = $("#up"), traces = $$("[data-trace]").map(e => [e, e.closest("section, footer")]);
-  const mark = () => { asked = false; { const v = $("#explorer .view").getBoundingClientRect(); document.body.classList.toggle("playing", innerWidth > 760 && $("#explorer").classList.contains("live") && v.top < innerHeight - 70 && v.bottom > innerHeight - 76); } const y = innerHeight * .45, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < y) k = i; }); if (end) k = parts.length - 1;
+  const mark = () => { asked = false; { const v = $("#explorer .view").getBoundingClientRect(); document.body.classList.toggle("playing", $("#explorer").classList.contains("live") && v.top < innerHeight * .5 && v.bottom > innerHeight * .5); } const y = innerHeight * .45, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < y) k = i; }); if (end) k = parts.length - 1;
     links.forEach((a, i) => { a.classList.toggle("now", i === k); if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); const c = $("#cover"); document.body.classList.toggle("below", scrollY > c.offsetHeight - innerHeight * .45); up.style.setProperty("--read", (100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(1)); for (const [e, box] of traces) { const b = box.getBoundingClientRect(); e.style.setProperty("--read", Math.min(100, Math.max(0, (innerHeight * .8 - b.top) / b.height * 100)).toFixed(1) + "%"); }
     if (!calm) for (const v of wide) { const b = v.getBoundingClientRect(); if (b.bottom > -80 && b.top < innerHeight + 80) v.firstElementChild.style.transform = `translate3d(0,${(((b.top + b.height / 2) / innerHeight - .5) * -7).toFixed(2)}%,0) scale(1.16)`; } };
   const wide = $$(".view"); addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(mark); } }, { passive: true }); addEventListener("resize", mark); new ResizeObserver(mark).observe(document.body); mark();
+
+  // the link of the cover stops where the block shows its inside
+  if (calm) $(".cue").textContent = "Continue to the page";
+  $(".cue").addEventListener("click", ev => { if (calm) return; ev.preventDefault(); scrollTo({ top: ($("#cover").offsetHeight - innerHeight) * .86, behavior: "smooth" }); });
 
   // each block comes in once
   const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -7% 0px" });
@@ -46,5 +50,5 @@
 
   // the explorer weighs about 90 MB, so it loads only when someone asks for it
   const run = $("#run"), block = $("#explorer"); let frame = null;
-  run.addEventListener("click", () => { if (frame) { frame.remove(); frame = null; block.classList.remove("live"); run.textContent = "Run it here"; return; } frame = document.createElement("iframe"); frame.src = run.dataset.src; frame.title = "Surrogate Explorer"; frame.allow = "fullscreen; autoplay"; block.querySelector(".view").append(frame); block.classList.add("live"); run.textContent = "Close the explorer"; block.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
+  run.addEventListener("click", () => { if (frame) { frame.remove(); frame = null; block.classList.remove("live"); run.textContent = "Run it here"; mark(); return; } frame = document.createElement("iframe"); frame.src = run.dataset.src; frame.title = "Surrogate Explorer"; frame.allow = "fullscreen; autoplay"; block.querySelector(".view").append(frame); block.classList.add("live"); run.textContent = "Close the explorer"; block.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
 })();
