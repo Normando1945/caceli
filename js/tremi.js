@@ -198,9 +198,9 @@ window.TREMI = (() => {
   const farewell = function* () { hush(); mend(); P.eyes = ""; P.kick = false; P.leg = -1; if (!calm) yield* zap(false); };
   const recall = () => { if (walk.back) return; const near = WALKS[walk.name]; walk = { ...walk, go: near ? comeBack() : farewell(), name: "", back: true }; };
   const visible = () => COVER.seeing !== false && !document.body.matches(".below") && who.getBoundingClientRect().bottom > 0;
-  addEventListener("keydown", ev => { // T sends it out from any part of the page, and T again calls it back
-    if (ev.key.toLowerCase() !== "t" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat || !window.COVER || !started && !calm || !poke.isConnected || $("dialog[open]") || ev.target.closest?.("textarea, select, [contenteditable], input:not([type=range])")) return;
-    if (walk) return recall(); hush(); if (calm && visible()) return answer("home"); if (visible() && !COVER.run && !calm) COVER.set(COVER.t, true); if (quiet() && !calm) { if (!stretch()) stretch(); } else roam("", true);
+  addEventListener("keydown", ev => { // T sends it out from any part of the page, and T again calls it back. The pause button of the cover switches the key off
+    if (ev.key.toLowerCase() !== "t" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat || !window.COVER || !started && !calm || !calm && !COVER.run || !poke.isConnected || $("dialog[open]") || ev.target.closest?.("textarea, select, [contenteditable], input:not([type=range])")) return;
+    if (walk) return recall(); hush(); if (calm && visible()) return answer("home"); if (quiet() && !calm) { if (!stretch()) stretch(); } else roam("", true);
   });
   const arrive = () => { walk = null; mend(); if (talk && !talk.home) hush(); out.cv.hidden = rope.hidden = true; out.cv.style.filter = ""; settle(false); COVER.guest = null; home.redo(); wait = EVERY; until.blink = secs() + .2; };
   // The clock of the walks. It waits while the page moves, while something is open and while the cover is paused.

@@ -9,8 +9,15 @@
 <meta property="og:title" content="Carlos Celi | CACELI Education">
 <meta property="og:description" content="Carlos Celi, Ecuadorian structural engineer and educator: a 3D earthquake simulation of Quito, interactive lessons, a book on structural dynamics, papers and free software.">
 <meta property="og:image" content="https://normando1945.github.io/caceli/img/cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="894">
+<meta property="og:image:alt" content="Block of Quito crossed by seismic waves">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://normando1945.github.io/caceli/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://normando1945.github.io/caceli/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.className = "js";</script>
 </head>
@@ -35,7 +42,7 @@
 
 <div id="cover">
 <header id="top" class="pre">
-  <div id="stage"><canvas id="gl" tabindex="0" aria-label="Block of Quito with a simulated earthquake. Drag or use the arrow keys to turn it. Click the ground, or press Enter, to place a station."></canvas><canvas id="ov"></canvas></div>
+  <div id="stage"><canvas id="gl" tabindex="0" role="application" aria-label="Block of Quito with a simulated earthquake. Drag or use the arrow keys to turn it. Click the ground, or press Enter, to place a station."></canvas><canvas id="ov"></canvas></div>
   <img class="poster" src="img/cover.jpg" alt="Block of Quito crossed by seismic waves">
   <div class="who"><span id="tremi" aria-hidden="true"><img src="img/tremi.svg" width="84" height="72" alt=""></span><div><b>Carlos Celi</b><p>Structural engineer and educator<br>Pontifical Catholic University of Ecuador</p></div><p class="role">Structural engineer and educator, PUCE</p></div>
   <div class="corner"><p class="clock">Quito <b id="clock"></b></p>
@@ -315,7 +322,7 @@
 
 <a id="up" href="#cover" aria-label="Back to the top" title="Back to the top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle class="done" cx="24" cy="24" r="22" pathLength="100"/><path d="M24 33V16M16.5 23.5 24 16l7.5 7.5"/></svg></a>
 
-<dialog id="zoom" aria-label="Image"><div class="pan"><img alt=""></div><p></p><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><button type="button" class="close" aria-label="Close">×</button></dialog>
+<dialog id="zoom" aria-label="Image"><div class="pan"><img alt=""></div><p aria-live="polite"></p><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><button type="button" class="close" aria-label="Close">×</button></dialog>
 <script src="js/page.js" defer></script>
 <script src="vendor/three.min.js" defer></script>
 <script src="js/quito.js" defer></script>

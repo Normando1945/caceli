@@ -4,7 +4,7 @@
 
   document.documentElement.classList.add("moves");
   const still = () => { $("#top").classList.remove("pre"); $("#top").classList.add("still"); };
-  addEventListener("error", ev => { if (ev.target.tagName === "SCRIPT") still(); }, true);      // a file of the scene did not arrive: the image takes its place
+  addEventListener("error", ev => { if (ev.target.tagName === "SCRIPT" && /(three\.min|quito|scene)\.js/.test(ev.target.src)) still(); }, true);      // a file of the scene did not arrive: the image takes its place
 
   // the hour in Quito
   const clock = () => ($("#clock").textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "America/Guayaquil" }).format(new Date())); clock(); setInterval(clock, 1e4);
@@ -33,10 +33,13 @@
   // the lesson: a chapter of the list and its frame
   const player = $("#player"), names = [...player.querySelectorAll(".list button")], frames = [...player.querySelectorAll(".shot")], ticks = [...player.querySelectorAll(".ticks i")];
   const chapter = i => { names.forEach((b, k) => { b.classList.toggle("now", k === i); b.setAttribute("aria-pressed", k === i); }); frames.forEach((f, k) => { f.classList.toggle("now", k === i); if (Math.abs(k - i) < 2) f.querySelector("img").loading = "eager"; }); const c = names[i].querySelector("span").textContent; ticks.forEach(t => t.classList.toggle("now", t.dataset.c === c)); };
-  names.forEach((b, i) => { b.addEventListener("click", () => chapter(i)); b.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") chapter(i); }); b.addEventListener("focus", () => chapter(i)); }); chapter(0);
+  names.forEach((b, i) => { b.addEventListener("click", () => chapter(i)); b.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") chapter(i); }); }); chapter(0);
 
   // repositories: all, public or private
   const shows = $$("[data-show]"); shows.forEach(b => b.addEventListener("click", () => { shows.forEach(x => x.setAttribute("aria-pressed", x === b)); $$(".repo").forEach(r => { r.hidden = b.dataset.show !== "all" && r.dataset.kind !== b.dataset.show; r.classList.add("in"); }); mark(); }));
+
+  // one row open at a time: the one that is pressed stays in its place when the other closes
+  $$(".repo summary").forEach(b => b.addEventListener("click", () => { const y = b.getBoundingClientRect().top; requestAnimationFrame(() => scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" })); }));
 
   // citations
   $$("[data-cite]").forEach(b => b.addEventListener("click", async () => { const text = b.dataset.cite; let ok = true; try { await navigator.clipboard.writeText(text); } catch { const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); ok = document.execCommand("copy"); a.remove(); } b.textContent = ok ? "Citation copied" : "The browser did not allow it"; clearTimeout(b.wait); b.wait = setTimeout(() => (b.textContent = "Copy the citation"), 2200); }));

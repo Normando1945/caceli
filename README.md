@@ -26,7 +26,7 @@ To change a phrase, edit the title or the list `#phrases` in `index.html`: three
 
 The logo is Tremi, an old terminal with two feet. Its mouth is a seismograph: a needle writes the earthquake of one station after another. The height of each column is the largest acceleration of the simulation in that stretch of time, and the ups and downs are drawn. Its eyes follow the needle, and when the S wave arrives, Tremi jumps.
 
-After fifteen seconds at home, Tremi goes for a walk of some ten seconds. On the cover it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. In the rest of the page it walks over the seismograms, the titles and the edges of the cards and images, and it speaks where there is room. Before each walk it looks for a stretch that is free of text and buttons, so it covers neither. The pause button of the cover stops these walks.
+After fifteen seconds at home, Tremi goes for a walk of some ten seconds. On the cover it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. In the rest of the page it walks over the seismograms, the titles and the edges of the cards and images, and it speaks where there is room. Before each walk it looks for a stretch that is free of text and buttons, so it covers neither. The pause button of the cover stops these walks and switches off the key T.
 
 The key T sends it out from any part of the page, and T again calls it back. Where no stretch is free, it comes down the margin with its own cable. With reduced motion it does not walk: with T it appears, says something and goes.
 
