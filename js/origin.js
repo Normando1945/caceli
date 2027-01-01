@@ -135,14 +135,14 @@ window.ORIGIN = (() => {
     const w = box.clientWidth, h = box.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (w !== W || h !== H || r !== R) { W = w; H = h; R = r; view.width = Math.round(W * R); view.height = Math.round(H * R); } c.setTransform(R, 0, 0, R, 0, 0); c.imageSmoothingEnabled = false; c.textAlign = "left"; c.globalAlpha = 1;
     const i = where(), [len, light, draw, subs] = FILM[i], a = t - START[i], last = i === FILM.length - 1; draw(a, clamp(a / len));
     if (a < .13 && i) for (let k = 0; k < 16; k++) { const y = Math.floor(k * view.height / 16), d = Math.ceil(view.height / 16); c.drawImage(view, 0, y, view.width, d, shake(k * 23 + i * 7) * W * .09 * (1 - a / .13), y / R, W, d / R); }   // every cut is a broken channel
-    words(subs, a); const e = edge(), x1 = W - e - 92, y = H - 34; if (!last && x1 - e > 90) { trace(e, x1, y, 9, 1, light ? "#16090333" : "#f6f1ea3a", 1.5); trace(e, x1, y, 9, t / long, light ? DARK : HOT, 2); } if (!run && !last) say("PAUSED", fine(), e, y - 24, light ? DARK : INK);
+    words(subs, a); const e = edge(), x1 = W - e - skip.parentElement.offsetWidth - 21, y = H - 34; if (!last && x1 - e > 90) { trace(e, x1, y, 9, 1, light ? "#16090333" : "#f6f1ea3a", 1.5); trace(e, x1, y, 9, t / long, light ? DARK : HOT, 2); } if (!run && !last) say("PAUSED", fine(), e, y - 24, light ? DARK : INK);
     box.classList.toggle("bright", !!light); if (last === box.classList.contains("over")) return; box.classList.toggle("over", last); skip.textContent = last ? "Back to the page" : "Skip"; skip.classList.toggle("hot", last); again.hidden = !last; if (last && !blessed) { blessed = true; TREMI.bless(); }
   };
   const frame = ms => { if (!box.open) { turn = 0; return; } const dt = Math.min(.05, Math.max(0, (ms - then) / 1000)); then = ms; if (run && !document.hidden) t += dt; paint(); turn = requestAnimationFrame(frame); };
   const jump = d => { t = START[clamp(where() + d, 0, FILM.length - 1)] + 1e-4; run = true; };
 
   const build = () => {
-    box = el("dialog", "origin"); box.id = "origin"; box.setAttribute("aria-label", "How Tremi was born, a short film"); const plain = el("div", calm ? "log" : "aloud"), shut = el("button", "x", "×"), bar = el("div", "bar"); skip = el("button", "btn", "Skip"); again = el("button", "btn", "Watch again"); skip.type = again.type = shut.type = "button"; shut.setAttribute("aria-label", "Close"); again.hidden = true; bar.append(again, skip); actor = TREMI.sprite();
+    box = el("dialog", "origin"); box.id = "origin"; box.setAttribute("aria-label", "How Tremi was born, a short film"); const plain = el("div", calm ? "log" : "aloud"), shut = el("button", "x", "×"), bar = el("div", "bar"); skip = el("button", "btn", "Skip"); again = el("button", "btn", "Watch again"); skip.type = again.type = shut.type = "button"; shut.setAttribute("aria-label", "Close"); again.hidden = true; bar.append(again, skip); if (!calm && window.MUSIC) bar.prepend(MUSIC.button()); actor = TREMI.sprite();
     STORY.forEach(([d, text]) => { const p = el("p", d === ">" ? "cmd" : d ? "" : "deny"); if (d) p.append(el("b", "", d), " "); p.append(el("span", "", text)); plain.append(p); });
     shut.addEventListener("click", () => box.close()); skip.addEventListener("click", () => { if (calm || where() === FILM.length - 1) box.close(); else jump(FILM.length); }); again.addEventListener("click", () => { t = 0; run = true; skip.focus({ preventScroll: true }); });
     if (calm) { const side = el("div", "play"), wrap = el("div", "reel2"); plain.prepend(el("p", "cmd", "> cat birth.log")); skip.textContent = "Back to the page"; skip.classList.add("hot"); plain.append(skip); actor.size(8); actor.paint({ halo: true, eyes: "joy", mouth: TREMI.mouth(1, true, "talk"), led: true }); actor.cv.setAttribute("aria-hidden", "true"); side.append(actor.cv); wrap.append(side, plain); box.append(wrap, shut); }
@@ -150,12 +150,12 @@ window.ORIGIN = (() => {
       view = el("canvas", "film"); view.setAttribute("aria-hidden", "true"); c = view.getContext("2d"); box.append(plain, view, bar, shut); view.addEventListener("click", () => { if (where() < FILM.length - 1) jump(1); });      // a press goes to the next shot
       box.addEventListener("keydown", ev => { if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (ev.key === "ArrowRight") jump(1); else if (ev.key === "ArrowLeft") jump(-1); else if (ev.key === " " && !ev.target.closest("button")) run = !run; else return; ev.preventDefault(); });
     }
-    box.addEventListener("close", () => { cancelAnimationFrame(turn); turn = 0; if (real) { real = false; SETS.close(); } COVER.sleep(false); if (was) COVER.set(COVER.t, true); if (back) back.focus({ preventScroll: true }); }); document.body.append(box);
+    box.addEventListener("close", () => { cancelAnimationFrame(turn); turn = 0; if (real) { real = false; SETS.close(); } COVER.sleep(false); if (was) COVER.set(COVER.t, true); if (!calm && window.MUSIC) MUSIC.film(false); if (back) back.focus({ preventScroll: true }); }); document.body.append(box);
   };
   const open = async from => {
     if (!box) build(); back = from; was = COVER.run; if (was) COVER.set(COVER.t, false); rec = COVER.stations[0].v; t = 0; run = true; W = 0; blessed = false; box.showModal(); box.scrollTop = 0; if (calm) { TREMI.bless(); return skip.focus({ preventScroll: true }); }
-    box.tabIndex = -1; box.focus({ preventScroll: true }); COVER.sleep(true); real = !!window.SETS && SETS.open(); then = performance.now(); turn = requestAnimationFrame(frame);
+    box.tabIndex = -1; box.focus({ preventScroll: true }); COVER.sleep(true); if (window.MUSIC) MUSIC.film(true); real = !!window.SETS && SETS.open(); then = performance.now(); turn = requestAnimationFrame(frame);
     if (real) for (const n of SETS.names) { await new Promise(r => setTimeout(r, 30)); if (!real) return; SETS.warm(n); }                                       // the sets get ready behind the first words
   };
-  return { STORY, open, seek(s, go = false) { t = s; run = go; }, get t() { return t; }, get cuts() { return [...START, long]; } };
+  return { STORY, open, seek(s, go = false) { t = s; run = go; }, get t() { return t; }, get run() { return run; }, get cuts() { return [...START, long]; } };
 })();

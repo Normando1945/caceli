@@ -15,7 +15,7 @@
       for (let n; n = t.nextNode();) { const e = n.parentElement; if (!n.data.trim() || e.closest(cut ? "script, .talk, .aloud, #head, #load" : "script, .talk, .aloud, #acts, #load") || e.checkVisibility && !e.checkVisibility()) continue; r.selectNodeContents(n); for (const b of r.getClientRects()) add(b, innerWidth < 760 ? 12 : 24); }
       for (const e of part.querySelectorAll("img:not(.poster), svg, canvas:not(#gl, #ov, #roam, #digits-sky canvas), iframe, button, .card, .profiles a, .time")) if ((cut || !e.closest("#acts")) && (!e.checkVisibility || e.checkVisibility())) add(e.getBoundingClientRect(), innerWidth < 760 ? 12 : 18);
     }
-    for (const e of document.querySelectorAll("nav, #up, #side.open")) add(e.getBoundingClientRect(), 14); return list;
+    for (const e of document.querySelectorAll("nav, #up, #tune, #side.open")) add(e.getBoundingClientRect(), 14); return list;
   };
   // the empty rectangles of the window, in squares of 20 px: from each free square, the widest one for each height
   const S = 20, room = (cover, minC, minR) => {

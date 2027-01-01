@@ -35,6 +35,10 @@
   const chapter = i => { names.forEach((b, k) => { b.classList.toggle("now", k === i); b.setAttribute("aria-pressed", k === i); }); frames.forEach((f, k) => { f.classList.toggle("now", k === i); if (Math.abs(k - i) < 2) f.querySelector("img").loading = "eager"; }); const c = names[i].querySelector("span").textContent; ticks.forEach(t => t.classList.toggle("now", t.dataset.c === c)); };
   names.forEach((b, i) => { b.addEventListener("click", () => chapter(i)); b.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") chapter(i); }); }); chapter(0);
 
+  // images that move: the still one waits until it is in view and comes back with the pause button. The one that moves is not asked for before that
+  const going = () => !calm && !(window.COVER && !COVER.run), films = calm ? [] : $$("img[data-move]").map(im => ({ im, on: false, still: im.getAttribute("src"), move: im.dataset.move }));
+  setInterval(() => { if (!document.hidden) for (const f of films) { const q = f.im.getBoundingClientRect(), on = going() && q.bottom > -60 && q.top < innerHeight + 60 && q.right > 0 && q.left < innerWidth && (!f.im.checkVisibility || f.im.checkVisibility({ visibilityProperty: true })); if (on === f.on) continue; f.on = on; if (!on) { f.im.src = f.still; continue; } const next = new Image(); next.src = f.move; next.decode().then(() => f.on && (f.im.src = f.move), () => {}); } }, 250);
+
   // repositories: all, public or private
   const shows = $$("[data-show]"); shows.forEach(b => b.addEventListener("click", () => { shows.forEach(x => x.setAttribute("aria-pressed", x === b)); $$(".repo").forEach(r => { r.hidden = b.dataset.show !== "all" && r.dataset.kind !== b.dataset.show; r.classList.add("in"); }); mark(); }));
 
@@ -49,7 +53,7 @@
   const pan = box.querySelector(".pan"), fit = () => { // on a phone, a wide image takes the height of the screen and slides to the sides
     const k = big.naturalWidth / big.naturalHeight, wide = innerWidth < 760 && k > 1.15 && big.naturalWidth > 0; pan.classList.toggle("wide", wide); big.style.height = wide ? Math.round(Math.max(innerWidth / k, Math.min(innerHeight * .66, big.naturalHeight * 1.1))) + "px" : ""; if (wide) pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; };
   big.addEventListener("load", fit); addEventListener("resize", () => box.open && fit());
-  const show = i => { at = (i + set.length) % set.length; const b = set[at], im = b.querySelector("img"), c = b.parentElement.querySelector("figcaption, h3"); big.src = b.dataset.full || im.currentSrc || im.src; big.alt = im.alt; cap.textContent = c ? [...c.childNodes].map(n => n.textContent.trim()).filter(x => x && x !== "Read the draft").join(". ") : im.alt; };
+  const show = i => { at = (i + set.length) % set.length; const b = set[at], im = b.querySelector("img"), c = b.parentElement.querySelector("figcaption, h3"); big.src = b.dataset.full || (films.length && going() && im.dataset.move) || im.currentSrc || im.src; big.alt = im.alt; cap.textContent = c ? [...c.childNodes].map(n => n.textContent.trim()).filter(x => x && x !== "Read the draft").join(". ") : im.alt; };
   all.forEach(b => b.addEventListener("click", () => { set = all.filter(x => x.dataset.zoom === b.dataset.zoom); show(set.indexOf(b)); box.classList.toggle("one", set.length < 2); box.showModal(); if (big.complete) fit(); }));
   box.addEventListener("click", ev => { if (ev.target.closest(".prev")) show(at - 1); else if (ev.target.closest(".next")) show(at + 1); else if (ev.target !== big) box.close(); });
   box.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft") show(at - 1); if (ev.key === "ArrowRight") show(at + 1); });
