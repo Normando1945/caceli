@@ -24,7 +24,7 @@ To change a phrase, edit the title or the list `#phrases` in `index.html`: three
 
 <img src="img/tremi.svg" width="96" alt="Tremi, an old terminal with two feet and a seismogram as its mouth">
 
-The logo is Tremi, an old terminal with two feet. Its mouth draws the record of the first station. When the ground is at rest, Tremi smiles; when the S wave arrives, Tremi jumps.
+The logo is Tremi, an old terminal with two feet. Its mouth is a seismograph: a needle writes the earthquake of one station after another. The height of each column is the largest acceleration of the simulation in that stretch of time, and the ups and downs are drawn. Its eyes follow the needle, and when the S wave arrives, Tremi jumps.
 
 ## The sections
 
@@ -49,13 +49,13 @@ Each section opens with the motion that the simulation gives at its station. In 
 | `js/scene.js` | The 3D scene of the cover |
 | `js/cover.js` | The phrases of the cover and Tremi |
 | `js/quito.js` | Results of the simulation, relief and buildings, packed for the browser |
-| `img/`, `fonts/`, `vendor/` | Images, typefaces and three.js |
+| `img/`, `fonts/`, `vendor/` | Images, the typeface and three.js |
 
 ## Credits
 
 - Relief: contains modified Copernicus DEM GLO-30 data.
 - Buildings: © OpenStreetMap contributors and Overture Maps (ODbL), Microsoft Building Footprints, and Google Open Buildings 2.5D (CC BY 4.0).
 - Image of the Earth in the explorer: NASA.
-- [three.js](https://threejs.org), MIT licence. [Geist Mono](https://vercel.com/font) and [Departure Mono](https://departuremono.com), SIL Open Font License. Brand icons from [Simple Icons](https://simpleicons.org), CC0.
+- [three.js](https://threejs.org), MIT licence. [Departure Mono](https://departuremono.com), SIL Open Font License. Brand icons from [Simple Icons](https://simpleicons.org), CC0.
 
 The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com).
