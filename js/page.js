@@ -12,24 +12,43 @@
   if (matchMedia("(hover: none)").matches) $("#hint").textContent = "Drag to turn. Tap the ground to place a station.";
 
   // the menu marks the section that crosses the middle of the window
-  const links = $$("nav a"), parts = links.map(a => $(a.getAttribute("href"))); let asked = false;
-  const mark = () => { asked = false; const y = innerHeight * .45, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < y) k = i; }); if (end) k = parts.length - 1;
-    links.forEach((a, i) => { a.classList.toggle("now", i === k); if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); document.body.classList.toggle("below", scrollY > innerHeight * .6);
+  const links = $$("nav a"), parts = links.map(a => $(a.getAttribute("href"))); let asked = false; const up = $("#up"), traces = $$("[data-trace]").map(e => [e, e.closest("section, footer")]);
+  const mark = () => { asked = false; { const v = $("#explorer .view").getBoundingClientRect(); document.body.classList.toggle("playing", $("#explorer").classList.contains("live") && v.top < innerHeight * .5 && v.bottom > innerHeight * .5); } const y = innerHeight * .45, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < y) k = i; }); if (end) k = parts.length - 1;
+    links.forEach((a, i) => { a.classList.toggle("now", i === k); if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); const c = $("#cover"); document.body.classList.toggle("below", scrollY > c.offsetHeight - innerHeight * .45); up.style.setProperty("--read", (100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(1)); for (const [e, box] of traces) { const b = box.getBoundingClientRect(); e.style.setProperty("--read", Math.min(100, Math.max(0, (innerHeight * .8 - b.top) / b.height * 100)).toFixed(1) + "%"); }
     if (!calm) for (const v of wide) { const b = v.getBoundingClientRect(); if (b.bottom > -80 && b.top < innerHeight + 80) v.firstElementChild.style.transform = `translate3d(0,${(((b.top + b.height / 2) / innerHeight - .5) * -7).toFixed(2)}%,0) scale(1.16)`; } };
-  const wide = $$(".view"); addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(mark); } }, { passive: true }); addEventListener("resize", mark); mark();
+  const wide = $$(".view"); addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(mark); } }, { passive: true }); addEventListener("resize", mark); new ResizeObserver(mark).observe(document.body); mark();
+
+  // the link of the cover stops where the block shows its inside
+  if (calm) $(".cue").textContent = "Continue to the page";
+  $(".cue").addEventListener("click", ev => { if (calm) return; ev.preventDefault(); scrollTo({ top: ($("#cover").offsetHeight - innerHeight) * .86, behavior: "smooth" }); });
 
   // each block comes in once
   const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -7% 0px" });
   $$(".rv").forEach(e => seen.observe(e));
 
+  // the reel of the explorer
+  const reel = $("#reel"), arrows = $$("[data-reel]"), ends = () => { arrows[0].disabled = reel.scrollLeft < 8; arrows[1].disabled = reel.scrollLeft + reel.clientWidth > reel.scrollWidth - 8; };
+  arrows.forEach(b => b.addEventListener("click", () => reel.scrollBy({ left: b.dataset.reel * reel.clientWidth * .6, behavior: calm ? "auto" : "smooth" }))); reel.addEventListener("scroll", ends, { passive: true }); addEventListener("load", ends); addEventListener("resize", ends); ends();
+
+  // the lesson: a chapter of the list and its frame
+  const player = $("#player"), names = [...player.querySelectorAll(".list button")], frames = [...player.querySelectorAll(".shot")], ticks = [...player.querySelectorAll(".ticks i")];
+  const chapter = i => { names.forEach((b, k) => { b.classList.toggle("now", k === i); b.setAttribute("aria-pressed", k === i); }); frames.forEach((f, k) => { f.classList.toggle("now", k === i); if (Math.abs(k - i) < 2) f.querySelector("img").loading = "eager"; }); const c = names[i].querySelector("span").textContent; ticks.forEach(t => t.classList.toggle("now", t.dataset.c === c)); };
+  names.forEach((b, i) => { b.addEventListener("click", () => chapter(i)); b.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") chapter(i); }); b.addEventListener("focus", () => chapter(i)); }); chapter(0);
+
+  // repositories: all, public or private
+  const shows = $$("[data-show]"); shows.forEach(b => b.addEventListener("click", () => { shows.forEach(x => x.setAttribute("aria-pressed", x === b)); $$(".repo").forEach(r => { r.hidden = b.dataset.show !== "all" && r.dataset.kind !== b.dataset.show; r.classList.add("in"); }); mark(); }));
+
+  // citations
+  $$("[data-cite]").forEach(b => b.addEventListener("click", async () => { const text = b.dataset.cite; let ok = true; try { await navigator.clipboard.writeText(text); } catch { const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); ok = document.execCommand("copy"); a.remove(); } b.textContent = ok ? "Citation copied" : "The browser did not allow it"; clearTimeout(b.wait); b.wait = setTimeout(() => (b.textContent = "Copy the citation"), 2200); }));
+
   // enlarged images, with their neighbours
   const box = $("#zoom"), big = box.querySelector("img"), cap = box.querySelector("p"), all = $$("[data-zoom]"); let set = [], at = 0;
-  const show = i => { at = (i + set.length) % set.length; const b = set[at], im = b.querySelector("img"), c = b.parentElement.querySelector("figcaption, h3"); big.src = im.currentSrc || im.src; big.alt = im.alt; cap.textContent = c ? c.innerText.replace(/\s*\n\s*/g, ". ").replace(/\.? ?Read the draft$/, "") : im.alt; };
+  const show = i => { at = (i + set.length) % set.length; const b = set[at], im = b.querySelector("img"), c = b.parentElement.querySelector("figcaption, h3"); big.src = b.dataset.full || im.currentSrc || im.src; big.alt = im.alt; cap.textContent = c ? [...c.childNodes].map(n => n.textContent.trim()).filter(x => x && x !== "Read the draft").join(". ") : im.alt; };
   all.forEach(b => b.addEventListener("click", () => { set = all.filter(x => x.dataset.zoom === b.dataset.zoom); show(set.indexOf(b)); box.classList.toggle("one", set.length < 2); box.showModal(); }));
   box.addEventListener("click", ev => { if (ev.target.closest(".prev")) show(at - 1); else if (ev.target.closest(".next")) show(at + 1); else if (ev.target !== big) box.close(); });
   box.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft") show(at - 1); if (ev.key === "ArrowRight") show(at + 1); });
 
   // the explorer weighs about 90 MB, so it loads only when someone asks for it
   const run = $("#run"), block = $("#explorer"); let frame = null;
-  run.addEventListener("click", () => { if (frame) { frame.remove(); frame = null; block.classList.remove("live"); run.textContent = "Run it here"; return; } frame = document.createElement("iframe"); frame.src = run.dataset.src; frame.title = "Surrogate Explorer"; frame.allow = "fullscreen; autoplay"; block.querySelector(".view").append(frame); block.classList.add("live"); run.textContent = "Close the explorer"; block.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
+  run.addEventListener("click", () => { if (frame) { frame.remove(); frame = null; block.classList.remove("live"); run.textContent = "Run it here"; mark(); return; } frame = document.createElement("iframe"); frame.src = run.dataset.src; frame.title = "Surrogate Explorer"; frame.allow = "fullscreen; autoplay"; block.querySelector(".view").append(frame); block.classList.add("live"); run.textContent = "Close the explorer"; block.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
 })();
