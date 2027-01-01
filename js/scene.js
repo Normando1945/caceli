@@ -173,7 +173,9 @@
   let t = 0, run = !calm, hold = 0; const SPEED = .55, bar = $("#bar"), pb = $("#play"), icon = () => { pb.innerHTML = run ? `<svg viewBox="0 0 12 12"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg>` : `<svg viewBox="0 0 12 12"><path d="M2 0l10 6-10 6z"/></svg>`; pb.setAttribute("aria-label", run ? "Pause" : "Play"); }, toggle = () => { run = !run; icon(); }; icon();
   pb.addEventListener("click", toggle); bar.addEventListener("input", () => { t = bar.value / 1000 * TEND; hold = 0; run = false; icon(); });
   if (calm) t = 3.1;
-  const acts = [...document.querySelectorAll("#acts button")].map(b => ({ b, t: +b.dataset.t })); acts.forEach(a => a.b.addEventListener("click", () => { t = a.t; hold = 0; run = true; icon(); }));
+  const acts = [...document.querySelectorAll("#acts button")].map(b => ({ b, t: +b.dataset.t })); acts.forEach((a, i) => a.b.addEventListener("click", () => { t = a.t; hold = 0; run = true; icon(); step3 = i; since = last; }));
+  // the step that the earthquake is in. On a phone where only one text fits, each one stays long enough to be read
+  const single = matchMedia("(max-width:760px) and (max-height:829px), (max-width:379px)"); let step3 = -1, since = 0; const pace = now => { let goal = -1; acts.forEach((a, i) => { if (t >= a.t) goal = i; }); if (single.matches && run && step3 >= 0) { if (goal === step3 || now - since < 5.4) goal = step3; else goal = (step3 + 1) % acts.length; } if (goal !== step3) { step3 = goal; since = now; } acts.forEach((a, i) => a.b.classList.toggle("now", i === step3)); };
   $("#spec").innerHTML = [["Solver", "Prometheus, 3D elastic waves"], ["Method", "Staggered-grid finite differences, order 4"], ["Ground", `Quito, ${W.toFixed(1)} × ${D.toFixed(1)} × 4.0 km of a larger model`], ["Fault", "EC-34, reverse, dip 52°"], ["Magnitude", `<mark class="stamp">Mw 5.0</mark> not a forecast`], ["Grid", `${Q.h.toFixed(0)} m, steps of 2.2 ms, up to 6 Hz`], ["Scale", "relief, buildings and motion enlarged"], ["Color", `<b></b>ground moving up<b class="w"></b>moving down`], ["Time", `<i id="now">0.00 s</i> / ${TEND.toFixed(1)} s`]].map(([a, b]) => `<div><span>${a}:</span> ${b}</div>`).join("");
 
   // ---- drawing over the scene ------------------------------------------------------------------------------------------------
@@ -222,7 +224,7 @@
     U.uRev.value = age > 3.2 ? 9 : mix(-4.6, 2.2, step(0, 1, age / 3)); grow = step(2.2, 3.4, age); const ready = step(2.6, 3.6, age);
     if (run && age > 3.3) { if (hold > 0) { hold -= dt; if (hold <= 0) t = 0; } else { t += dt * SPEED; if (t >= TEND) { t = TEND; hold = 1.1; } } }
     U.uOn.value = hold > 0 ? 0 : 1 - step(TEND - .7, TEND, t); const x = clamp(t / Q.fdt, 0, Q.T - 1.001); U.uF.value = (x + .5) / Q.T; U.uG.value = sample(Q.gain, t); U.uT.value = t; U.uNow.value = now; U.uPick.value.z = ready;
-    place3(now, dt); tower(t); acts.forEach((a, i) => a.b.classList.toggle("now", t >= a.t && (i === acts.length - 1 || t < acts[i + 1].t))); rn.render(sc, cam); overlay(now, dt, ready); const pc = t / TEND * 100; if (document.activeElement !== bar || run) bar.value = pc * 10; bar.style.setProperty("--p", pc + "%"); document.body.classList.toggle("near", V.r < .82); $("#now").textContent = t.toFixed(2) + " s";
+    place3(now, dt); tower(t); pace(now); rn.render(sc, cam); overlay(now, dt, ready); const pc = t / TEND * 100; if (document.activeElement !== bar || run) bar.value = pc * 10; bar.style.setProperty("--p", pc + "%"); document.body.classList.toggle("near", V.r < .82); $("#now").textContent = t.toFixed(2) + " s";
     if (place.open) { plot("#rec", [place.v], t); plot("#roof", [place.u.e, place.u.n], t); } turn = seeing && !asleep ? requestAnimationFrame(frame) : 0;
   };
   let seeing = true, asleep = false, turn = requestAnimationFrame(frame); const rouse = () => { if (seeing && !asleep && !turn) { last = tf = performance.now() / 1000; nf = slow = 0; turn = requestAnimationFrame(frame); } };

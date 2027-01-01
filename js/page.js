@@ -43,8 +43,11 @@
 
   // enlarged images, with their neighbours
   const box = $("#zoom"), big = box.querySelector("img"), cap = box.querySelector("p"), all = $$("[data-zoom]"); let set = [], at = 0;
+  const pan = box.querySelector(".pan"), fit = () => { // on a phone, a wide image takes the height of the screen and slides to the sides
+    const k = big.naturalWidth / big.naturalHeight, wide = innerWidth < 760 && k > 1.15 && big.naturalWidth > 0; pan.classList.toggle("wide", wide); big.style.height = wide ? Math.round(Math.max(innerWidth / k, Math.min(innerHeight * .66, big.naturalHeight * 1.1))) + "px" : ""; if (wide) pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; };
+  big.addEventListener("load", fit); addEventListener("resize", () => box.open && fit());
   const show = i => { at = (i + set.length) % set.length; const b = set[at], im = b.querySelector("img"), c = b.parentElement.querySelector("figcaption, h3"); big.src = b.dataset.full || im.currentSrc || im.src; big.alt = im.alt; cap.textContent = c ? [...c.childNodes].map(n => n.textContent.trim()).filter(x => x && x !== "Read the draft").join(". ") : im.alt; };
-  all.forEach(b => b.addEventListener("click", () => { set = all.filter(x => x.dataset.zoom === b.dataset.zoom); show(set.indexOf(b)); box.classList.toggle("one", set.length < 2); box.showModal(); }));
+  all.forEach(b => b.addEventListener("click", () => { set = all.filter(x => x.dataset.zoom === b.dataset.zoom); show(set.indexOf(b)); box.classList.toggle("one", set.length < 2); box.showModal(); if (big.complete) fit(); }));
   box.addEventListener("click", ev => { if (ev.target.closest(".prev")) show(at - 1); else if (ev.target.closest(".next")) show(at + 1); else if (ev.target !== big) box.close(); });
   box.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft") show(at - 1); if (ev.key === "ArrowRight") show(at + 1); });
 
