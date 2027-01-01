@@ -16,6 +16,15 @@ The block is a piece of Quito of 7.0 × 3.7 × 4.0 km, with a magnitude 5.0 eart
 - Click the ground to place a station: it shows the motion at that point and how a building would respond there.
 - Each labelled station leads to a section of the page.
 - Scrolling turns the block until its inside is seen, with the fault and the waves, and three steps that tell the same earthquake.
+- Five phrases take turns in the title. The change looks like a broken channel, and the record of the simulated earthquake moves its strips. The pause button also stops it, and with reduced motion the change is a soft fade.
+
+To change a phrase, edit the title or the list `#phrases` in `index.html`: three short lines, of up to 16 characters, and one sentence.
+
+### Tremi
+
+<img src="img/tremi.svg" width="96" alt="Tremi, an old terminal with two feet and a seismogram as its mouth">
+
+The logo is Tremi, an old terminal with two feet. Its mouth is a seismograph: a needle writes the earthquake of one station after another. The height of each column is the largest acceleration of the simulation in that stretch of time, and the ups and downs are drawn. Its eyes follow the needle, and when the S wave arrives, Tremi jumps.
 
 ## The sections
 
@@ -25,6 +34,7 @@ The block is a piece of Quito of 7.0 × 3.7 × 4.0 km, with a magnitude 5.0 eart
 | Book | Cover, description and chapters |
 | Research | Prometheus, the papers (published, accepted and under review) and the planned work |
 | Software | Tools for teaching, and the repositories |
+| Ladruño | The research group, its people and the works in common |
 | About, Contact | Profile, projects and links |
 
 Each section opens with the motion that the simulation gives at its station. In Repositories, each row is drawn with the number of commits per week, counted on 31 December 2026. The counts are written in `index.html` and do not update by themselves. Private repositories are named without a link.
@@ -37,14 +47,15 @@ Each section opens with the motion that the simulation gives at its station. In 
 | `css/style.css` | Styles |
 | `js/page.js` | Menu, clock, enlarged images, embedded explorer, lesson preview, filter of repositories and button to go up |
 | `js/scene.js` | The 3D scene of the cover |
+| `js/cover.js` | The phrases of the cover and Tremi |
 | `js/quito.js` | Results of the simulation, relief and buildings, packed for the browser |
-| `img/`, `fonts/`, `vendor/` | Images, typeface and three.js |
+| `img/`, `fonts/`, `vendor/` | Images, the typeface and three.js |
 
 ## Credits
 
 - Relief: contains modified Copernicus DEM GLO-30 data.
 - Buildings: © OpenStreetMap contributors and Overture Maps (ODbL), Microsoft Building Footprints, and Google Open Buildings 2.5D (CC BY 4.0).
 - Image of the Earth in the explorer: NASA.
-- [three.js](https://threejs.org), MIT licence. [Geist](https://vercel.com/font), SIL Open Font License. Brand icons from [Simple Icons](https://simpleicons.org), CC0.
+- [three.js](https://threejs.org), MIT licence. [Departure Mono](https://departuremono.com), SIL Open Font License. Brand icons from [Simple Icons](https://simpleicons.org), CC0.
 
-The texts, photographs, class notes and book covers belong to their authors.
+The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com).
