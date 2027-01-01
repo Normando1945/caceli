@@ -10,7 +10,7 @@ Download the repository and double-click `index.html`. The page needs no install
 
 ## The cover
 
-The block is a piece of Quito of 7.0 × 3.7 × 4.0 km, with a magnitude 5.0 earthquake on the EC-34 fault computed by Prometheus, a 3D finite-difference solver. It is a possible earthquake, not a forecast. The relief, the buildings and the motion are enlarged so that they can be seen. The view is orthographic: parallel edges stay parallel and keep their scale at any distance.
+The block is a piece of Quito of 7.0 × 3.7 × 4.0 km, with a magnitude 5.0 earthquake on the EC-34 fault computed by Prometheus, a 3D finite-difference solver. It is a possible earthquake, not a forecast. The relief, the buildings and the motion are enlarged so that they can be seen. Orange is ground that moves up, and white is ground that moves down. The view is orthographic: parallel edges stay parallel and keep their scale at any distance.
 
 - Drag to turn the block. Use the buttons, or Ctrl and the wheel, to zoom.
 - Click the ground to place a station: it shows the motion at that point and how a building would respond there.
@@ -23,7 +23,7 @@ The block is a piece of Quito of 7.0 × 3.7 × 4.0 km, with a magnitude 5.0 eart
 |---|---|
 | Learn | Surrogate Explorer, a preview of the lesson about the 3D solver, class notes and four courses |
 | Book | Cover, description and chapters |
-| Research | Prometheus, and the papers: published, accepted and under review |
+| Research | Prometheus, the papers (published, accepted and under review) and the planned work |
 | Software | Tools for teaching, and the repositories |
 | About, Contact | Profile, projects and links |
 
