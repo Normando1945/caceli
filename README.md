@@ -26,7 +26,7 @@ To change a phrase, edit the title or the list `#phrases` in `index.html`: three
 
 The logo is Tremi, an old terminal with two feet. Its mouth is a seismograph: a needle writes the earthquake of one station after another. The height of each column is the largest acceleration of the simulation in that stretch of time, and the ups and downs are drawn. Its eyes follow the needle, and when the S wave arrives, Tremi jumps.
 
-After fifteen seconds at home, Tremi goes for a walk of some ten seconds. On the cover it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. In the rest of the page it walks over the seismograms, the titles and the edges of the cards and images, and it speaks where there is room. Before each walk it looks for a stretch that is free of text and buttons, so it covers neither. The pause button of the cover stops these walks and switches off the key T.
+After fifteen seconds at home, Tremi goes for a walk of some ten seconds. On the cover it climbs the example building and sways with it, peeks from behind the relief, or loosens a letter of the title and puts it back. In the rest of the page it walks over the seismograms, the titles and the edges of the cards and images, and it speaks where there is room. Its place next to the name is a tight frame: to go out it breaks one side and a foot gets caught, and to come back it squeezes in. Before each walk it looks for a stretch that is free of text and buttons, so it covers neither. The pause button of the cover stops these walks and switches off the key T.
 
 The key T sends it out from any part of the page, and T again calls it back. Where no stretch is free, it comes down the margin with its own cable. With reduced motion it does not walk: with T it appears, says something and goes.
 
@@ -40,7 +40,7 @@ On the black of the page there are patches of numbers that come and go. They are
 
 ### The music
 
-The page has two tunes that take turns: *The Fellowship of the Grid* and *One Solver to Rule Them All*. They were written for this page, note by note, and the browser plays them with the waves of an old console, so there are no sound files. It starts silent. The button in the top right corner plays the music and shows the name of the tune.
+The page has two tunes that take turns: *The Fellowship of the Grid* and *One Solver to Rule Them All*. They were written for this page, note by note, and the browser plays them with the waves of an old console, so there are no sound files. It starts silent. The button in the top right corner plays the music and shows the name of the tune. The letters of the name move with the sound, as the trace of a seismograph.
 
 One phrase of the music lasts the same as one turn of the earthquake of the cover, and a drum falls on its largest motion. The pause button of the cover, another tab and the open explorer silence it, and the tune then goes on from the same note. The notes are at the top of `js/music.js`.
 
@@ -54,7 +54,7 @@ The covers of the chapters and the eight clips of the lesson are animated WebP f
 |---|---|
 | Learn | Surrogate Explorer, a preview of the lesson about the 3D solver, class notes and four courses |
 | Book | Cover, description and chapters |
-| Research | Prometheus, the papers (published, accepted and under review) and the planned work |
+| Research | Prometheus, the papers (accepted, under review and published) and the planned work |
 | Software | Tools for teaching, and the repositories |
 | Ladruño | The research group, its people and the works in common |
 | About, Contact | Profile, projects and links |
