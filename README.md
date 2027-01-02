@@ -48,9 +48,9 @@ The film of Tremi has its own music, *Minor Revisions*, and it always starts wit
 
 ### The images that move
 
-The covers of the book and its chapters, the eight clips of the lesson, and the small images of the papers, the courses, the programs and the repositories are animated WebP files. Each one has a still image with the same name, which stays with the pause button, with reduced motion and until the image is in view. To change one, replace both files: `chapter1.webp` and `chapter1_move.webp`, for example.
+The covers of the book and its chapters, the eight clips of the lesson, and the small images of the papers, the courses, the programs and the repositories are animated WebP files. Each one has a still image with the same name, which stays with the pause button, with reduced motion, with the data saver of the browser and until the image is in view. To change one, replace both files: `chapter1.webp` and `chapter1_move.webp`, for example.
 
-The small images take turns: two at a time, one round each. The one under the pointer keeps moving. The length of one round, in seconds, is in `data-secs`. They are drawings of the idea of each work, not results: they have no axes and no values. The real image of a repository appears when its row opens, and the one of a program when it is enlarged (`data-full`).
+The small images take turns: two at a time, one round each. The one under the pointer keeps moving. The length of one round, in seconds, is in `data-secs`. They are drawings of the idea of each work, not results: they have no axes and no values. They use three ramps of sixteen tones and an orthographic view, with no vanishing point, like the covers of the chapters. The real image of a repository appears when its row opens, and the one of a program when it is enlarged (`data-full`).
 
 ## The sections
 
