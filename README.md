@@ -61,7 +61,7 @@ The small images take turns: two at a time, one round each. The one under the po
 | Research | Prometheus, the papers (accepted, under review and published) and the planned work |
 | Software | Tools for teaching, and the repositories |
 | Ladruño | The research group, its people and the works in common |
-| Torrefuerte | The structural engineering firm: three projects and what the firm does |
+| Torrefuerte | The structural engineering firm: four projects and what the firm does |
 | About, Contact | Profile, projects and links |
 
 Each section opens with the motion that the simulation gives at its station. In Repositories, each row is drawn with the number of commits per week, counted on 31 December 2026. The counts are written in `index.html` and do not update by themselves. Private repositories are named without a link.
@@ -92,4 +92,4 @@ Each section opens with the motion that the simulation gives at its station. In 
 - Image of the Earth in the explorer: NASA.
 - [three.js](https://threejs.org), MIT licence. [Departure Mono](https://departuremono.com), SIL Open Font License. Brand icons from [Simple Icons](https://simpleicons.org), CC0.
 
-The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com), and the logo of Torrefuerte belongs to the [firm](https://torrefuerte.ec). The images of the three projects are drawings made for this page from public photographs.
+The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com), and the logo of Torrefuerte belongs to the [firm](https://torrefuerte.ec). On this page the logo is drawn in pixels, with the same shape. The images of the four projects are drawings made from photographs of each building: they are not plans or results.
