@@ -40,7 +40,7 @@ On the black of the page there are patches of numbers that come and go. They are
 
 ### The music
 
-The page has two tunes of heavy metal that take turns: *The Fellowship of the Grid* and *One Solver to Rule Them All*. They were written for this page, note by note. `js/synth.js` plays them as a console of 16 bits did: the browser computes one short sample of each instrument, such as a distorted guitar, and plays it at other pitches. There are no sound files. The page starts silent. The button in the top right corner plays the music and shows the name of the tune.
+The page has four tunes of heavy metal that take turns: *The Fellowship of the Grid*, *One Solver to Rule Them All*, *The Eye of Sauron Converges* and *One Does Not Simply Remesh*. They were written for this page, note by note. `js/synth.js` plays them as a console of 16 bits did: the browser computes one short sample of each instrument, such as a distorted guitar, and plays it at other pitches. There are no sound files. The page starts silent. The button in the top right corner plays the music and shows the name of the tune. The key N, or the small button next to the name, goes to the next tune. It works only while the music sounds. On a phone the sound is some 7 dB higher, which is what its small speaker loses in the bass.
 
 One phrase of the music lasts the same as one turn of the earthquake of the cover, and the guitars fall with its largest motion. The pause button of the cover, another tab and the open explorer silence it, and the tune then goes on from the same note. The notes are at the top of `js/music.js`.
 
@@ -48,7 +48,7 @@ The film of Tremi has its own music, *Minor Revisions*, and it always starts wit
 
 ### The images that move
 
-The covers of the book and its chapters, the eight clips of the lesson, and the small images of the papers, the courses, the programs and the repositories are animated WebP files. Each one has a still image with the same name, which stays with the pause button, with reduced motion, with the data saver of the browser and until the image is in view. To change one, replace both files: `chapter1.webp` and `chapter1_move.webp`, for example.
+The covers of the book and its chapters, the eight clips of the lesson, and the small images of the papers, the courses, the programs, the repositories and the projects of Torrefuerte are animated WebP files. Each one has a still image with the same name, which stays with the pause button, with reduced motion, with the data saver of the browser and until the image is in view. To change one, replace both files: `chapter1.webp` and `chapter1_move.webp`, for example.
 
 The small images take turns: two at a time, one round each. The one under the pointer keeps moving. The length of one round, in seconds, is in `data-secs`. They are drawings of the idea of each work, not results: they have no axes and no values. They use three ramps of sixteen tones and an orthographic view, with no vanishing point, like the covers of the chapters. The real image of a repository appears when its row opens, and the one of a program when it is enlarged (`data-full`).
 
@@ -61,6 +61,7 @@ The small images take turns: two at a time, one round each. The one under the po
 | Research | Prometheus, the papers (accepted, under review and published) and the planned work |
 | Software | Tools for teaching, and the repositories |
 | Ladruño | The research group, its people and the works in common |
+| Torrefuerte | The structural engineering firm: three projects and what the firm does |
 | About, Contact | Profile, projects and links |
 
 Each section opens with the motion that the simulation gives at its station. In Repositories, each row is drawn with the number of commits per week, counted on 31 December 2026. The counts are written in `index.html` and do not update by themselves. Private repositories are named without a link.
@@ -79,7 +80,7 @@ Each section opens with the motion that the simulation gives at its station. In 
 | `js/origin.js` | The secret of Tremi, a short film: its text, its shots and their order |
 | `js/set.js` | The 3D sets of the film |
 | `js/synth.js` | The console of 16 bits: the instruments, the writing of the scores and the voice of Tremi |
-| `js/music.js` | The two tunes of the page, and the button |
+| `js/music.js` | The four tunes of the page, the button and the key N |
 | `js/reel.js` | The music of the film and its player |
 | `js/quito.js` | Results of the simulation, relief and buildings, packed for the browser |
 | `img/`, `fonts/`, `vendor/` | Images, the typeface and three.js |
@@ -91,4 +92,4 @@ Each section opens with the motion that the simulation gives at its station. In 
 - Image of the Earth in the explorer: NASA.
 - [three.js](https://threejs.org), MIT licence. [Departure Mono](https://departuremono.com), SIL Open Font License. Brand icons from [Simple Icons](https://simpleicons.org), CC0.
 
-The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com).
+The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com), and the logo of Torrefuerte belongs to the [firm](https://torrefuerte.ec). The images of the three projects are drawings made for this page from public photographs.

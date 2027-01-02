@@ -3,7 +3,7 @@
    In the film the clock is the one of the sound: the film asks for the time at each frame, so the image never drifts away from the music. */
 window.REEL = (() => {
   "use strict";
-  const { write, machine, rig, utter, speak, midi } = SYNTH, STEP = .15, END = 512, LOOP = 128, LOUD = .07, CHAT = .05;      // how loud: the film, and Tremi on the page
+  const { write, machine, rig, utter, speak, midi, PHONE } = SYNTH, STEP = .15, END = 512, LOOP = 128, LOUD = PHONE ? .112 : .07, CHAT = PHONE ? .08 : .05;      // how loud: the film, and Tremi on the page
 
   // ---- the score ------------------------------------------------------------------------------------------------------------------------------------------------
   // how strong each part of the film is: the S wave is the largest

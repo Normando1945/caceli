@@ -1,7 +1,8 @@
-/* The sound of the page: a console of 16 bits. The two tunes (js/music.js) and the film of Tremi (js/reel.js) play on it.
+/* The sound of the page: a console of 16 bits. The tunes (js/music.js) and the film of Tremi (js/reel.js) play on it.
    There are no sound files. Every instrument is a short sample that the browser computes once, at 32 kHz and 16 bits, and then plays at other pitches, as those consoles did. */
 window.SYNTH = (() => {
   "use strict";
+  const PHONE = matchMedia("(hover: none) and (pointer: coarse)").matches;      // the small speaker of a phone gives almost no bass, so there the sound is raised by what is lost
   const SR = 32000, TAU = 2 * Math.PI, exp = Math.exp, sin = Math.sin, tanh = Math.tanh;
   const KEYS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = n => { const m = /^([A-G])([#b]?)(\d)$/.exec(n); if (!m) throw new Error("note " + n); return KEYS[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12 * (+m[3] + 1); }, hz = m => 440 * 2 ** ((m - 69) / 12);
   const dice = s => () => ((s = s * 16807 % 2147483647) / 1073741823.5) - 1;
@@ -84,6 +85,7 @@ window.SYNTH = (() => {
   // ---- the console: it makes each sample once, for every tune, and plays it at the pitch of the note ----------------------------------------------------------------
   const round = d => { let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); return d.map(x => Math.round(x / (m || 1) * 32000) / 32768); }, made = {}, near = (k, n) => KIT[k][0].reduce((a, b) => Math.abs(b - n - 1) < Math.abs(a - n - 1) ? b : a);
   const machine = ac => {
+    try { navigator.audioSession.type = "playback"; } catch (e) { /* only Safari has it: there the sound also plays with the silent switch of the iPhone, as a video does */ }
     const buffer = (key, make) => made[key] ||= (() => { const s = make(), d = round(s.data), b = ac.createBuffer(1, d.length, SR); b.copyToChannel(d, 0); return { b, loop: s.loop, f: s.f }; })();
     const L = Math.round(ac.sampleRate * 1.5), hall = ac.createBuffer(2, L, ac.sampleRate); for (let c = 0; c < 2; c++) { const y = hall.getChannelData(c), r = dice(91 + c * 700); let p = 0, e = 0; for (let i = 0; i < L; i++) { p += (r() - p) * .38; y[i] = p * exp(-i / L * 6) * Math.min(1, i / 200); e += y[i] ** 2; } e = Math.sqrt(e); for (let i = 0; i < L; i++) y[i] /= e; }
     const zone = (k, n) => { const z = near(k, n), w = Math.max(16, 2 * Math.round(hz(z) / 2)), s = buffer(k + z, () => KIT[k][1](w)); return { ...s, rate: hz(n) / (s.f || w) }; };
@@ -124,5 +126,5 @@ window.SYNTH = (() => {
   const speech = {}, speak = (text, room) => speech[text + room] ||= (() => { const v = talker(text, room); let m = 0, e = 0; for (const x of v.data) { m = Math.max(m, Math.abs(x)); e += x * x; } e = Math.sqrt(e / v.data.length); const k = Math.min(.95 / m, .16 / e); return { long: v.long, data: crush(v.data.map(x => Math.max(-1, Math.min(1, x * k))), v.every, v.levels) }; })();
   const utter = (ac, text, room, t, out) => { const q = speak(text, room), b = ac.createBuffer(1, q.data.length, SR), s = ac.createBufferSource(); b.copyToChannel(q.data, 0); s.buffer = b; s.connect(out); s.start(t); return q.long; };
 
-  return { KIT, DRUMS, SR, write, machine, rig, speak, utter, midi, hz };
+  return { PHONE, KIT, DRUMS, SR, write, machine, rig, speak, utter, midi, hz };
 })();
