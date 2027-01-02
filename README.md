@@ -40,7 +40,7 @@ On the black of the page there are patches of numbers that come and go. They are
 
 ### The music
 
-The page has four tunes of heavy metal that take turns: *The Fellowship of the Grid*, *One Solver to Rule Them All*, *The Eye of Sauron Converges* and *One Does Not Simply Remesh*. They were written for this page, note by note. `js/synth.js` plays them as a console of 16 bits did: the browser computes one short sample of each instrument, such as a distorted guitar, and plays it at other pitches. There are no sound files. The page starts silent. The button in the top right corner plays the music and shows the name of the tune. The key N, or the small button next to the name, goes to the next tune. It works only while the music sounds. On a phone the sound is some 7 dB higher, which is what its small speaker loses in the bass.
+The page has four tunes of heavy metal that take turns: *One Solver to Rule Them All*, *The Fellowship of the Grid*, *The Eye of Sauron Converges* and *One Does Not Simply Remesh*. They were written for this page, note by note. `js/synth.js` plays them as a console of 16 bits did: the browser computes one short sample of each instrument, such as a distorted guitar, and plays it at other pitches. There are no sound files. The page starts silent. The button in the top right corner plays the music and shows the name of the tune. The key N, or the small button next to the name, goes to the next tune. It works only while the music sounds. On a phone the sound is some 7 dB higher, which is what its small speaker loses in the bass.
 
 One phrase of the music lasts the same as one turn of the earthquake of the cover, and the guitars fall with its largest motion. The pause button of the cover, another tab and the open explorer silence it, and the tune then goes on from the same note. The notes are at the top of `js/music.js`.
 
@@ -61,7 +61,7 @@ The small images take turns: two at a time, one round each. The one under the po
 | Research | Prometheus, the papers (accepted, under review and published) and the planned work |
 | Software | Tools for teaching, and the repositories |
 | Ladruño | The research group, its people and the works in common |
-| Torrefuerte | The structural engineering firm: four projects and what the firm does |
+| Torrefuerte | The structural engineering firm: three projects and what the firm does |
 | About, Contact | Profile, projects and links |
 
 Each section opens with the motion that the simulation gives at its station. In Repositories, each row is drawn with the number of commits per week, counted on 31 December 2026. The counts are written in `index.html` and do not update by themselves. Private repositories are named without a link.
@@ -92,4 +92,4 @@ Each section opens with the motion that the simulation gives at its station. In 
 - Image of the Earth in the explorer: NASA.
 - [three.js](https://threejs.org), MIT licence. [Departure Mono](https://departuremono.com), SIL Open Font License. Brand icons from [Simple Icons](https://simpleicons.org), CC0.
 
-The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com), and the logo of Torrefuerte belongs to the [firm](https://torrefuerte.ec). On this page the logo is drawn in pixels, with the same shape. The images of the four projects are drawings made from photographs of each building: they are not plans or results.
+The texts, photographs, class notes and book covers belong to their authors. The logo of Ladruño belongs to the [research group](https://ladruno.com), and the logo of Torrefuerte belongs to the [firm](https://torrefuerte.ec). On this page the logo is drawn in pixels, with the same shape. The images of the three projects are drawings made from photographs of each building: they are not plans or results.
