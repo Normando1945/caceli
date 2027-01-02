@@ -40,9 +40,11 @@ On the black of the page there are patches of numbers that come and go. They are
 
 ### The music
 
-The page has two tunes that take turns: *The Fellowship of the Grid* and *One Solver to Rule Them All*. They were written for this page, note by note, and the browser plays them with the waves of an old console, so there are no sound files. It starts silent. The button in the top right corner plays the music and shows the name of the tune. The letters of the name move with the sound, as the trace of a seismograph.
+The page has two tunes of heavy metal that take turns: *The Fellowship of the Grid* and *One Solver to Rule Them All*. They were written for this page, note by note. `js/synth.js` plays them as a console of 16 bits did: the browser computes one short sample of each instrument, such as a distorted guitar, and plays it at other pitches. There are no sound files. The page starts silent. The button in the top right corner plays the music and shows the name of the tune.
 
-One phrase of the music lasts the same as one turn of the earthquake of the cover, and a drum falls on its largest motion. The pause button of the cover, another tab and the open explorer silence it, and the tune then goes on from the same note. The notes are at the top of `js/music.js`.
+One phrase of the music lasts the same as one turn of the earthquake of the cover, and the guitars fall with its largest motion. The pause button of the cover, another tab and the open explorer silence it, and the tune then goes on from the same note. The notes are at the top of `js/music.js`.
+
+The film of Tremi has its own music, *Minor Revisions*, and it always starts with sound. Its shots are cut on the beats, and the clock of the film is the clock of the music. Tremi speaks in its own language: each letter is five signals of the Baudot code, and those signals move the mouth and the tongue of its voice. On the page, Tremi only speaks while the music is on.
 
 ### The images that move
 
@@ -76,7 +78,9 @@ Each section opens with the motion that the simulation gives at its station. In 
 | `js/digits.js` | The patches of numbers |
 | `js/origin.js` | The secret of Tremi, a short film: its text, its shots and their order |
 | `js/set.js` | The 3D sets of the film |
-| `js/music.js` | The two tunes, the instruments that play them, and the button |
+| `js/synth.js` | The console of 16 bits: the instruments, the writing of the scores and the voice of Tremi |
+| `js/music.js` | The two tunes of the page, and the button |
+| `js/reel.js` | The music of the film and its player |
 | `js/quito.js` | Results of the simulation, relief and buildings, packed for the browser |
 | `img/`, `fonts/`, `vendor/` | Images, the typeface and three.js |
 

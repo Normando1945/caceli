@@ -87,7 +87,7 @@ window.TREMI = (() => {
   let yard = false; const base = () => { if (yard) return { left: -scrollX, top: -scrollY, width: document.documentElement.clientWidth, roof: scrollY + lid() }; const o = hero.getBoundingClientRect(); return { left: o.left, top: o.top, width: hero.clientWidth, roof: 0 }; };
   const lid = () => { const q = $("nav").getBoundingClientRect(); return q.top < 60 ? q.bottom : 0; }, sill = () => { const q = $("nav").getBoundingClientRect(); return q.top < 60 ? innerHeight : q.top; };      // the menu is above, and on phones below
   const voice = dt => { // the labels have a moment to move away; then it types one letter at a time, waits, and goes
-    talk.age += dt; bubble.style.opacity = talk.age < 0 ? 0 : 1; const n = Math.max(0, Math.min(talk.n, Math.floor(talk.age / .055))); if (n !== talk.shown && talk.shown < talk.n) { talk.shown = n; script(talk.text, n); }
+    talk.age += dt; if (talk.age >= 0 && !talk.told) { talk.told = true; if (window.MUSIC && talk.shown < talk.n) MUSIC.chat(talk.text, talk.n * .055 + .25); } bubble.style.opacity = talk.age < 0 ? 0 : 1; const n = Math.max(0, Math.min(talk.n, Math.floor(talk.age / .055))); if (n !== talk.shown && talk.shown < talk.n) { talk.shown = n; script(talk.text, n); }
     if (talk.shown >= talk.n) { talk.left -= dt; if (talk.tell && talk.left < 2.5) translate(); } seat(); if (talk.left <= 0) hush();
   };
   const typing = () => talk && talk.age >= 0 && talk.shown < talk.n;
