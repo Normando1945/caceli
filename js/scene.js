@@ -113,7 +113,7 @@
   const SWAY = 1.6, TALL = st => .24 + .026 * Math.min(st, 40); let grow = calm ? 1 : 0;
 
   // ---- stations: the menu --------------------------------------------------------------------------------------------------
-  const SPOT = { Learn: [1.55, 1.15], Book: [3.15, 1.0], Research: [2.75, 2.75], Software: [4.55, 1.75], Ladruño: [1.3, 2.6], About: [5.35, 3.0], Contact: [6.35, 1.3] };
+  const SPOT = { Learn: [1.55, 1.15], Book: [3.15, 1.0], Research: [2.75, 2.75], Software: [4.55, 1.75], Ladruño: [1.3, 2.6], Torrefuerte: [5.1, 2.2], About: [5.35, 3.0], Contact: [6.35, 1.3] };
   const stations = Object.entries(SPOT).map(([name, [e, n]]) => {
     const v = trace(e, n), top = Math.max(...v.map(Math.abs)); let i = 0; while (i < Q.T - 1 && Math.abs(v[i]) < .22 * top) i++;
     const chip = $(`nav a[href="#${name.toLowerCase().replace("ñ", "n")}"]`), lab = document.createElement("a"); lab.textContent = name; lab.className = "lab"; lab.href = chip.getAttribute("href"); hero.append(lab);
@@ -185,9 +185,9 @@
     const L = stations.map(s => { const p = s.p.clone(); p.y += sample(s.v, t) * 0; const q = toS(p); return { s, x: q[0], y: q[1], z: p.x * Math.sin(V.now) + p.z * Math.cos(V.now) + (hover === s.name ? 99 : 0), on: t >= s.hit && U.uOn.value > .5 }; }).sort((a, b) => a.y - b.y);
     const roof = toS(new T3.Vector3(place.p0.x, place.p0.y + TALL(place.st), place.p0.z));
     const foot = toS(place.p0)[1];
-    const bare = w < 760 || h < 500, UP = bare ? 22 : 36, DN = bare ? 4 : 14, lift = bare ? 24 : h < 700 ? 44 : 56, PX = lw + (bare ? 2 : 16), PY = bare ? 23 : gapY + 4, calmTop = lx => w >= 760 && lx > w - 262 - lw / 2 ? (h < 500 ? 104 : 142) : top0, left = w < 760 ? lw / 2 + 8 : hero.classList.contains("cut") || !document.body.matches(".open, .near") ? w * .31 + lw / 2 : lw / 2 + 12;
+    const bare = w < 760 || h < 500, UP = bare ? 22 : 36, DN = bare ? 4 : 14, lift = bare ? 24 : h < 700 ? 44 : 56, half = l => bare ? l.s.name.length * 4.1 + 2 : lw / 2, PY = bare ? 23 : gapY + 4, calmTop = lx => w >= 760 && lx > w - 262 - lw / 2 ? (h < 500 ? 104 : 142) : top0, left = w < 760 ? lw / 2 + 8 : hero.classList.contains("cut") || !document.body.matches(".open, .near") ? w * .31 + lw / 2 : lw / 2 + 12;
     // a name has 75 places over its station; each frame every name takes the one that disturbs the others least
-    const put = (l, ox, k) => { l.lx = l.x + ox * lw; l.ty = l.y - lift - k * 10; }, off = l => l.ty < calmTop(l.lx) || l.lx < left || l.lx > w - lw / 2 - 8, over = (p, o) => Math.abs(o.lx - p.lx) < PX && Math.abs(o.ty - p.ty) < PY, cross = (p, o) => Math.abs(o.x - p.lx) < lw / 2 + 7 && o.y > p.ty - UP && o.ty < p.ty + DN;
+    const put = (l, ox, k) => { l.lx = l.x + ox * lw; l.ty = l.y - lift - k * 10; }, off = l => l.ty < calmTop(l.lx) || l.lx < left - lw / 2 + half(l) || l.lx > w - half(l) - 8, over = (p, o) => Math.abs(o.lx - p.lx) < half(p) + half(o) + (bare ? 6 : 16) && Math.abs(o.ty - p.ty) < PY, cross = (p, o) => Math.abs(o.x - p.lx) < half(p) + (bare ? 3 : 7) && o.y > p.ty - UP && o.ty < p.ty + DN;
     const guest = COVER.guest, crowd = (x, y, half, up, dn) => guest ? guest.boxes.filter(b => x + half > b[0] && x - half < b[2] && y + dn > b[1] && y - up < b[3]).length : 0;   // Tremi, when it walks over the block
     const price = l => { let c = crowd(l.lx, l.ty, lw / 2 + 10, UP + 4, DN + 4) * 600 + Math.abs(l.lx - l.x) * .42 + (l.y - lift - l.ty) + (off(l) ? 900 : 0) + (Math.abs(roof[0] - l.lx) < lw / 2 + 16 && l.ty > roof[1] - 10 && l.ty - UP - 2 < roof[1] + 60 ? 90 : 0); for (const o of L) if (o !== l) c += (over(l, o) ? 400 : 0) + (cross(l, o) ? 170 : 0) + (cross(o, l) ? 170 : 0) + (Math.abs(o.x - l.lx) < lw / 2 + 10 && o.y > l.ty - UP - 4 && o.y < l.ty + DN + 8 ? 60 : 0); return c; };
     for (const l of L) put(l, l.s.ox || 0, l.s.k || 0);

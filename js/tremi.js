@@ -13,7 +13,7 @@ window.TREMI = (() => {
     edge: ["Nice boundary condition.", "Free top, fixed base.", "Just a surface wave.", "I live on the edge. Of a div."],
     cable: ["Simple pendulum. Small angles."], floor: ["Ground level. Very stable."],
     learn: ["Read the notes. I did.", "Lesson one: hold on."], book: ["Read it. I am not in it. Yet."], research: ["Reviewer 2 was here.", "More data. Always more data."], software: ["It compiles on my feet.", "Works on my machine. I am the machine."],
-    ladruno: ["These are my humans.", "Four humans, one terminal."], about: ["He still turns me off.", "I knew him before coffee."], contact: ["Write to him. I do not read mail."]
+    ladruno: ["These are my humans.", "Four humans, one terminal."], torrefuerte: ["Strong tower. I checked. I jumped.", "Here Reviewer 2 is gravity."], about: ["He still turns me off.", "I knew him before coffee."], contact: ["Write to him. I do not read mail."]
   };
   const NAGS = { 3: "Stop it. Two more and I talk.", 4: "One more. I dare you." };                  // the fifth press in a row opens its story, js/origin.js
   // Its alphabet is ITA2, the Baudot code of the teleprinters: five bits per letter. A spike is a 1 and a flat line is a 0.
