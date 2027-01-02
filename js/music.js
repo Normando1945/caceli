@@ -130,7 +130,7 @@ window.MUSIC = (() => {
       beat("tom", p + 112, "x...x...x.x.xxxx", .8); beat("stomp", p + 112, "X.......X...X.X."); roll("smash", p + 120, p + 128, .12, .5); hit("swell", "114.1@.8", 1, p);
     },
   ]);
-  const LIST = [grid, rule, eye, mesh];
+  const LIST = [rule, grid, eye, mesh];
 
   // ---- who plays: one player that goes from a tune to the next without a gap -----------------------------------------------------------------------------------
   let ac = null, box16, ears, desk, vol, song = null, want = false, held = false, film = false, seen = null, due = 0, rest = 0, sound = false;
