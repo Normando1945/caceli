@@ -62,11 +62,11 @@ window.ORIGIN = (() => {
   // ---- the shots that are more than type ----------------------------------------------------------------------------------------------------------
   const chart = a => {
     fill(INK); const e = edge(), s = fine(), v = tall(), x = v ? e : W * .56, w = W - e - x, y = H - e - 104, h = v ? H * .3 : H * .55, bar = w / 3; stack([["BEST", DEEP, 1], ["IMPACT", HOT, 1, .15], ["FACTOR", HOT, 1, .3], ["OF MY CAREER", DEEP, .7, .5]], v ? [e, e * 2.6, W - 2 * e, H * .3] : [e, e * 1.1, W * .44, H - 2.4 * e - 90], a);
-    [["Payrolls", 0], ["Basement", 0], ["Door", 1]].forEach(([name, k], i) => { const u = k * part(a, .9, 1.9), b = Math.max(4, h * u); c.fillStyle = k ? HOT : SOFT; c.fillRect(x + i * bar, y - b, bar * .82, b); say(name, s * .9, x + i * bar, y + s * 1.5, DEEP); say(u.toFixed(1), s * (k ? 1.8 : 1.1), x + i * bar, y - b - s * .6, k ? HOT : DEEP); }); say("Source: me. Not peer reviewed.", s * .8, x, y + s * 3, DEEP);
+    [["Payrolls", 0], ["Basement", 0], ["Door", 1]].forEach(([name, k], i) => { const u = k * part(a, .75, 1.8), b = Math.max(4, h * u); c.fillStyle = k ? HOT : SOFT; c.fillRect(x + i * bar, y - b, bar * .82, b); say(name, s * .9, x + i * bar, y + s * 1.5, DEEP); say(u.toFixed(1), s * (k ? 1.8 : 1.1), x + i * bar, y - b - s * .6, k ? HOT : DEEP); }); say("Source: me. Not peer reviewed.", s * .8, x, y + s * 3, DEEP);
   };
   const budget = a => {
     fill(NIGHT); const n = Math.round(4999 * (1 - part(a, .25, 1.5))), e = room(), h = e[3], v = tall(); say("Budget", fine() * 1.2, e[0], e[1] + fine(), SOFT); stack([["$" + n, n ? INK : HOT, 1]], [e[0], e[1] + h * .1, e[2], h * (v ? .3 : .46)], 9);
-    stack(v ? [["THE BUDGET", INK, .7, 1.75], ["SAID: ME", HOT, 1, 2.05]] : [["THE BUDGET SAID: ME", INK, 1, 1.75]], [e[0], e[1] + h * (v ? .48 : .64), e[2], h * (v ? .5 : .36)], a); bloom(.8);
+    stack(v ? [["THE BUDGET", INK, .7, 1.8], ["SAID: ME", HOT, 1, 2.1]] : [["THE BUDGET SAID: ME", INK, 1, 1.8]], [e[0], e[1] + h * (v ? .48 : .64), e[2], h * (v ? .5 : .36)], a); bloom(.8);
   };
   const tunnel = a => {
     fill(NIGHT); const x = W / 2, y = H * .46, far = Math.hypot(W, H) * .62, go = a * .55 + a * a * .12;
@@ -74,8 +74,8 @@ window.ORIGIN = (() => {
     const r = 5 + 100 * part(a, 0, 3.5) ** 2; c.fillStyle = HOT; c.fillRect(x - r, y - r * .5, 2 * r, r); bloom(1.1); stamp("03:14:15");
   };
   const eleven = a => { // the screen goes off and on slowly: no flashes
-    const n = Math.min(11, 1 + Math.floor(a / .25)), v = tall(), e = room(70), off = a < 2.9 && a % 1 < .5; fill(NIGHT); stack([["x" + n, HOT, 1]], v ? [e[0], e[1], e[2], e[3] * .45] : [e[0], e[1], e[2] * .56, e[3]], 9);
-    tremi(v ? W / 2 : W * .78, v ? e[1] + e[3] * .97 : H * .62, Math.min(W * (v ? .5 : .26), H * .4), { off, eyes: a > 2.9 ? "joy" : "shut", mouth: TREMI.mouth(a, true, a > 2.9 ? "talk" : ""), led: !off }); bloom(.7);
+    const n = Math.max(1, REEL.ELEVEN.filter(s => s * REEL.STEP <= a + .01).length), v = tall(), e = room(70), off = a < 3 && a % 1 < .5; fill(NIGHT); stack([["x" + n, HOT, 1]], v ? [e[0], e[1], e[2], e[3] * .45] : [e[0], e[1], e[2] * .56, e[3]], 9);
+    tremi(v ? W / 2 : W * .78, v ? e[1] + e[3] * .97 : H * .62, Math.min(W * (v ? .5 : .26), H * .4), { off, eyes: a > 3 ? "joy" : "shut", mouth: TREMI.mouth(a, true, a > 3 ? "talk" : ""), led: !off }); bloom(.7);
   };
   const halves = a => {
     const v = tall(), e = edge(), cut = part(a, 1.2, 1.5); fill(INK); stack([["HE CALLS IT", DEEP, .5], ["DEBUGGING", HOT, 1, .25]], v ? [e, e * 2.4, W - 2 * e, H * .36 - e] : [e, e, W / 2 - 1.7 * e, H - 2 * e - 64], a); if (cut <= 0) return;
@@ -96,30 +96,30 @@ window.ORIGIN = (() => {
   // ---- the film: seconds, light or dark, what is drawn, and the words of Tremi under the image --------------------------------------------------------
   const card = (col, wide, high, low = 0, mid = 0, more) => a => { fill(col); stack(tall() ? high : wide, room(low), a, mid); if (more) more(a); };
   const FILM = [
-    [1.5, 0, a => { fill(NIGHT); say("> play birth.log".slice(0, Math.floor(a * 17)) + (a % .5 < .3 ? "_" : ""), fine() * 1.5, edge(), H / 2, INK); }],
-    [5.8, 0, (a, q) => play("doors", a, q), [[2.3, 3.8, "Hi. I'm Tremi."], [4, 5.8, "I was made to print payrolls."]]],
-    [1.9, 1, card(HOT, [["I WANTED", INK, 1], ["TO DIE", DARK, 1.7, .55]], [["I WANTED", INK, 1], ["TO DIE", DARK, 1.7, .55]])],
-    [2.8, 1, card(INK, [["NOBODY HAD WRITTEN", DEEP, 1], ["THAT FUNCTION", HOT, 1.5, .55]], [["NOBODY", DEEP, 1], ["HAD WRITTEN", DEEP, .8, .2], ["THAT", HOT, 1, .6], ["FUNCTION", HOT, 1, .7]], 90, 0, a => { const s = fine() * 1.1, e = edge(), y = H - e - 80; if (a > 1.1) say(">>> tremi.die()", s, e, y, DEEP); if (a > 1.6) say("NotImplementedError", s, e, y + s * 1.5, HOT); })],
-    [1.3, 0, a => { fill(NIGHT); stack([["1989", HOT, 1]], room(), a, 1); bloom(.9); }],
-    [7.6, 0, (a, q) => play("basement", a, q), [[.6, 3.3, "They replaced me with a computer that had colors."], [3.5, 6, "I went to the basement, next to the fax."], [6.4, 7.6, "Fax?"]]],
+    [1.8, 0, a => { fill(NIGHT); say("> play birth.log".slice(0, Math.floor(a * 17)) + (a % .5 < .3 ? "_" : ""), fine() * 1.5, edge(), H / 2, INK); }],
+    [6, 0, (a, q) => play("doors", a, q), [[2.3, 3.8, "Hi. I'm Tremi."], [4, 6, "I was made to print payrolls."]]],
+    [1.8, 1, card(HOT, [["I WANTED", INK, 1], ["TO DIE", DARK, 1.7, .6]], [["I WANTED", INK, 1], ["TO DIE", DARK, 1.7, .6]])],
+    [3, 1, card(INK, [["NOBODY HAD WRITTEN", DEEP, 1], ["THAT FUNCTION", HOT, 1.5, .6]], [["NOBODY", DEEP, 1], ["HAD WRITTEN", DEEP, .8, .2], ["THAT", HOT, 1, .6], ["FUNCTION", HOT, 1, .7]], 90, 0, a => { const s = fine() * 1.1, e = edge(), y = H - e - 80; if (a > 1.2) say(">>> tremi.die()", s, e, y, DEEP); if (a > 1.8) say("NotImplementedError", s, e, y + s * 1.5, HOT); })],
+    [1.2, 0, a => { fill(NIGHT); stack([["1989", HOT, 1]], room(), a, 1); bloom(.9); }],
+    [7.8, 0, (a, q) => play("basement", a, q), [[.6, 3.3, "They replaced me with a computer that had colors."], [3.5, 6, "I went to the basement, next to the fax."], [6.6, 7.8, "Fax?"]]],
     [2.4, 1, card(HOT, [["THE FAX", INK, 1], ["DID NOT MAKE IT", DARK, 1.15, .6]], [["THE FAX", INK, 1], ["DID NOT", DARK, 1, .6], ["MAKE IT", DARK, 1, .7]], 60, 0, a => { const y = H - edge() - 62, x = W * clamp(a / 2.2); c.fillStyle = DARK; c.fillRect(0, y, x, 4); c.fillRect(x - 5, y - 4, 12, 12); })],
-    [1.3, 1, card(INK, [["2009", HOT, 1]], [["2009", HOT, 1]], 0, 1)],
-    [3.4, 0, (a, q) => play("door", a, q, .12), [[.5, 3.3, "I held a door open."]]],
-    [3.2, 1, chart],
-    [2.5, 1, card(HOT, [["AN ENGINEER NEEDED", INK, 1], ["A SCREEN", DARK, 1.8, .6]], [["AN ENGINEER", INK, 1], ["NEEDED", INK, .8, .2], ["A SCREEN", DARK, 1.5, .7]], 50, 0, a => a > 1 && say("for an earthquake simulation", fine(), edge(), H - edge() - 60, DARK))],
+    [1.2, 1, card(INK, [["2009", HOT, 1]], [["2009", HOT, 1]], 0, 1)],
+    [3.6, 0, (a, q) => play("door", a, q, .12), [[.5, 3.6, "I held a door open."]]],
+    [3.6, 1, chart],
+    [2.4, 1, card(HOT, [["AN ENGINEER NEEDED", INK, 1], ["A SCREEN", DARK, 1.8, .6]], [["AN ENGINEER", INK, 1], ["NEEDED", INK, .8, .2], ["A SCREEN", DARK, 1.5, .7]], 50, 0, a => a > 1 && say("for an earthquake simulation", fine(), edge(), H - edge() - 60, DARK))],
     [3, 0, budget],
-    [3.9, 0, (a, q) => play("desk", a, q), [[.5, 3.8, "He left me running all night."]]],
+    [4.2, 0, (a, q) => play("desk", a, q), [[.5, 4.2, "He left me running all night."]]],
     [3, 0, (a, q) => { play("dead", a, q); if (a < .1) fill(NIGHT); stamp("03:14:15"); }, [[.9, 3, "My last capacitor died."]]],
-    [3.2, 0, tunnel, [[.4, 3.1, "I saw a light at the end of the tunnel."]]],
-    [2, 0, (a, q) => play("led", a, q, .6), [[.3, 2, "It was my own power LED."]]],
-    [2.7, 1, a => { fill(HOT); { const r = room(20), d = fine() * 1.6; stack([["P WAVE", DARK, 1, .15, "P"]], [r[0] + W * .025, r[1] + d, r[2] - W * .05, r[3] - d], a, 1); } stamp("03:14:16", DARK); }, [[1.1, 2.7, "It tickled."]]],
+    [3, 0, tunnel, [[.4, 3, "I saw a light at the end of the tunnel."]]],
+    [2.4, 0, (a, q) => play("led", a, q, .6), [[.3, 2.4, "It was my own power LED."]]],
+    [2.4, 1, a => { fill(HOT); { const r = room(20), d = fine() * 1.6; stack([["P WAVE", DARK, 1, .15, "P"]], [r[0] + W * .025, r[1] + d, r[2] - W * .05, r[3] - d], a, 1); } stamp("03:14:16", DARK); }, [[1.1, 2.4, "It tickled."]]],
     [4.8, 0, (a, q) => { play("waves", a, q); stamp("03:14:19"); }, [[.3, 2, "The S wave arrived."]]],
-    [2.5, 0, a => { fill(NIGHT); trace(0, W, H * .5, H * .3, a / 1.5, DEEP, 5); stack(tall() ? [["I HAD", INK, 1, .2], ["A PULSE", HOT, 1, .7]] : [["I HAD A PULSE", HOT, 1, .3]], room(), a, 1); bloom(.9); }],
-    [2.4, 1, card(INK, [["IT WAS", DEEP, .7], ["Mw 5.0", HOT, 1.7, .5, "S"]], [["IT WAS", DEEP, .7], ["Mw 5.0", HOT, 1.7, .5, "S"]], 0, 1)],
-    [3.7, 0, eleven, [[.3, 3.6, "He tried to turn me off eleven times."]]],
-    [2.9, 1, halves],
-    [3.5, 1, review],
-    [4, 0, (a, q) => { play("end", a, q); const s = fine() * (tall() ? 1.5 : 2.2), x = edge(), y = edge() * (tall() ? 3 : 1.6); say("> exit".slice(0, Math.floor(a * 9)) + (a < 1.3 && a % .5 < .3 ? "_" : ""), s, x, y, INK); if (a > 1.6) say("exit: permission denied", s, x, y + s * 1.6, HOT); }],
+    [2.4, 0, a => { fill(NIGHT); trace(0, W, H * .5, H * .3, a / 1.5, DEEP, 5); stack(tall() ? [["I HAD", INK, 1, .2], ["A PULSE", HOT, 1, .7]] : [["I HAD A PULSE", HOT, 1, .3]], room(), a, 1); bloom(.9); }],
+    [2.4, 1, card(INK, [["IT WAS", DEEP, .7], ["Mw 5.0", HOT, 1.7, .6, "S"]], [["IT WAS", DEEP, .7], ["Mw 5.0", HOT, 1.7, .6, "S"]], 0, 1)],
+    [3.6, 0, eleven, [[.3, 3.6, "He tried to turn me off eleven times."]]],
+    [3, 1, halves],
+    [3.6, 1, review],
+    [4.2, 0, (a, q) => { play("end", a, q); const s = fine() * (tall() ? 1.5 : 2.2), x = edge(), y = edge() * (tall() ? 3 : 1.6); say("> exit".slice(0, Math.floor(a * 9)) + (a < 1.3 && a % .5 < .3 ? "_" : ""), s, x, y, INK); if (a > 1.8) say("exit: permission denied", s, x, y + s * 1.6, HOT); }],
     [1e9, 0, title]
   ];
   const START = []; let long = 0; FILM.forEach(s => { START.push(long); if (s[0] < 1e8) long += s[0]; });
@@ -138,11 +138,11 @@ window.ORIGIN = (() => {
     words(subs, a); const e = edge(), x1 = W - e - skip.parentElement.offsetWidth - 21, y = H - 34; if (!last && x1 - e > 90) { trace(e, x1, y, 9, 1, light ? "#16090333" : "#f6f1ea3a", 1.5); trace(e, x1, y, 9, t / long, light ? DARK : HOT, 2); } if (!run && !last) say("PAUSED", fine(), e, y - 24, light ? DARK : INK);
     box.classList.toggle("bright", !!light); if (last === box.classList.contains("over")) return; box.classList.toggle("over", last); skip.textContent = last ? "Back to the page" : "Skip"; skip.classList.toggle("hot", last); again.hidden = !last; if (last && !blessed) { blessed = true; TREMI.bless(); }
   };
-  const frame = ms => { if (!box.open) { turn = 0; return; } const dt = Math.min(.05, Math.max(0, (ms - then) / 1000)); then = ms; if (run && !document.hidden) t += dt; paint(); turn = requestAnimationFrame(frame); };
+  const frame = ms => { if (!box.open) { turn = 0; return; } const dt = Math.min(.05, Math.max(0, (ms - then) / 1000)); then = ms; if (run && !document.hidden) t = REEL.tick(t, dt); else REEL.hold(); paint(); turn = requestAnimationFrame(frame); };
   const jump = d => { t = START[clamp(where() + d, 0, FILM.length - 1)] + 1e-4; run = true; };
 
   const build = () => {
-    box = el("dialog", "origin"); box.id = "origin"; box.setAttribute("aria-label", "How Tremi was born, a short film"); const plain = el("div", calm ? "log" : "aloud"), shut = el("button", "x", "×"), bar = el("div", "bar"); skip = el("button", "btn", "Skip"); again = el("button", "btn", "Watch again"); skip.type = again.type = shut.type = "button"; shut.setAttribute("aria-label", "Close"); again.hidden = true; bar.append(again, skip); if (!calm && window.MUSIC) bar.prepend(MUSIC.button()); actor = TREMI.sprite();
+    box = el("dialog", "origin"); box.id = "origin"; box.setAttribute("aria-label", "How Tremi was born, a short film"); const plain = el("div", calm ? "log" : "aloud"), shut = el("button", "x", "×"), bar = el("div", "bar"); skip = el("button", "btn", "Skip"); again = el("button", "btn", "Watch again"); skip.type = again.type = shut.type = "button"; shut.setAttribute("aria-label", "Close"); again.hidden = true; bar.append(again, skip); if (!calm) bar.prepend(REEL.button()); actor = TREMI.sprite();
     STORY.forEach(([d, text]) => { const p = el("p", d === ">" ? "cmd" : d ? "" : "deny"); if (d) p.append(el("b", "", d), " "); p.append(el("span", "", text)); plain.append(p); });
     shut.addEventListener("click", () => box.close()); skip.addEventListener("click", () => { if (calm || where() === FILM.length - 1) box.close(); else jump(FILM.length); }); again.addEventListener("click", () => { t = 0; run = true; skip.focus({ preventScroll: true }); });
     if (calm) { const side = el("div", "play"), wrap = el("div", "reel2"); plain.prepend(el("p", "cmd", "> cat birth.log")); skip.textContent = "Back to the page"; skip.classList.add("hot"); plain.append(skip); actor.size(8); actor.paint({ halo: true, eyes: "joy", mouth: TREMI.mouth(1, true, "talk"), led: true }); actor.cv.setAttribute("aria-hidden", "true"); side.append(actor.cv); wrap.append(side, plain); box.append(wrap, shut); }
@@ -150,11 +150,11 @@ window.ORIGIN = (() => {
       view = el("canvas", "film"); view.setAttribute("aria-hidden", "true"); c = view.getContext("2d"); box.append(plain, view, bar, shut); view.addEventListener("click", () => { if (where() < FILM.length - 1) jump(1); });      // a press goes to the next shot
       box.addEventListener("keydown", ev => { if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (ev.key === "ArrowRight") jump(1); else if (ev.key === "ArrowLeft") jump(-1); else if (ev.key === " " && !ev.target.closest("button")) run = !run; else return; ev.preventDefault(); });
     }
-    box.addEventListener("close", () => { cancelAnimationFrame(turn); turn = 0; if (real) { real = false; SETS.close(); } COVER.sleep(false); if (was) COVER.set(COVER.t, true); if (!calm && window.MUSIC) MUSIC.film(false); if (back) back.focus({ preventScroll: true }); }); document.body.append(box);
+    box.addEventListener("close", () => { cancelAnimationFrame(turn); turn = 0; if (real) { real = false; SETS.close(); } COVER.sleep(false); if (was) COVER.set(COVER.t, true); if (!calm) { REEL.stop(); MUSIC.film(false); } if (back) back.focus({ preventScroll: true }); }); document.body.append(box);
   };
   const open = async from => {
     if (!box) build(); back = from; was = COVER.run; if (was) COVER.set(COVER.t, false); rec = COVER.stations[0].v; t = 0; run = true; W = 0; blessed = false; box.showModal(); box.scrollTop = 0; if (calm) { TREMI.bless(); return skip.focus({ preventScroll: true }); }
-    box.tabIndex = -1; box.focus({ preventScroll: true }); COVER.sleep(true); if (window.MUSIC) MUSIC.film(true); real = !!window.SETS && SETS.open(); then = performance.now(); turn = requestAnimationFrame(frame);
+    box.tabIndex = -1; box.focus({ preventScroll: true }); COVER.sleep(true); MUSIC.film(true); REEL.open(); real = !!window.SETS && SETS.open(); then = performance.now(); turn = requestAnimationFrame(frame);
     if (real) for (const n of SETS.names) { await new Promise(r => setTimeout(r, 30)); if (!real) return; SETS.warm(n); }                                       // the sets get ready behind the first words
   };
   return { STORY, open, seek(s, go = false) { t = s; run = go; }, get t() { return t; }, get run() { return run; }, get cuts() { return [...START, long]; } };
